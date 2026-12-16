@@ -1,3 +1,17 @@
+# Atualização de 16/12/2026 (gestor: Bruno Kline)
+
+- **Migração da infraestrutura.** Ninguém tinha acesso à conta `prospectafim` (GitHub e Railway). Os repositórios foram
+  copiados para `nucleo-de-financas/prospecta-backend` e `nucleo-de-financas/prospecta-hub`, e o backend passou a rodar no
+  Railway do Núcleo (API `https://web-production-9a18564a.up.railway.app`), com o banco copiado e conferido linha a linha.
+  Hub novo: `https://nucleo-de-financas.github.io/prospecta-hub/`. O `main.py` e o Hub de 01/12 (pendência 1) estão publicados.
+- **IBOVL210/220 Bull Spread:** venceu em dez/2026 fora do dinheiro (IBOV perto de 161 mil pontos, strikes de 210 e 220 mil).
+  Perda estimada de R$ 41.900 (≈ −0,35% do PL). **Por decisão do gestor, o P&L não foi lançado na cota.** O retorno oficial do
+  fundo, portanto, não reflete essa perda.
+- O Railway antigo (conta `prospectafim`) será cancelado por quem paga. O plano Hobby precisa ser assinado na conta do Núcleo
+  antes do fim do teste de 30 dias.
+
+---
+
 # Estado Atual do Prospecta FIM — passagem de bastão (01/12/2026)
 
 Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Kline. **Atualize este arquivo a cada rebalance, derivativo aberto ou encerrado e fechamento de mês.** É o primeiro lugar onde o Claude deve olhar para saber "onde estamos".

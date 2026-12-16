@@ -9,7 +9,7 @@ from datetime import date
 
 import requests
 
-BASE_URL = "https://web-production-5cacc.up.railway.app"
+BASE_URL = "https://web-production-9a18564a.up.railway.app"
 QTD_COTAS = 10_000_000  # PL = cota × 10M
 
 # Feriados nacionais (B3 fechada). Conferir o calendário B3 a cada ano.

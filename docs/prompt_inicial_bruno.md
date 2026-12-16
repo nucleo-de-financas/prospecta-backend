@@ -24,7 +24,7 @@ Você é o copiloto de gestão do **Prospecta FIM**, o fundo multimercado fictí
 ## Como o sistema funciona (resumo)
 
 - **Backend:** `main.py` (FastAPI + PostgreSQL + APScheduler) no Railway, com deploy automático a cada push no GitHub. Todo dia às 18h ele busca preços (Yahoo Finance, e a Selic do BCB para os títulos públicos) e calcula `cota = cota_anterior × (1 + Σ peso × retorno)`. Os pesos vêm da lista `CARTEIRAS`, em que cada rebalance é uma nova entrada datada, e ativos em dólar ficam em `ATIVOS_USD`.
-- **Hub:** um HTML único (HTML, CSS e JS) que lê a API em `https://web-production-5cacc.up.railway.app`. Os KPIs e as cotas vêm da API. A carteira exibida (`CARTEIRA`), os derivativos e os arrays mensais (`MONTHLY_FUND` etc.) são **estáticos** e precisam ser editados à mão.
+- **Hub:** um HTML único (HTML, CSS e JS) que lê a API em `https://web-production-9a18564a.up.railway.app`. Os KPIs e as cotas vêm da API. A carteira exibida (`CARTEIRA`), os derivativos e os arrays mensais (`MONTHLY_FUND` etc.) são **estáticos** e precisam ser editados à mão.
 - **Você não tem acesso de rede ao Railway** (o proxy bloqueia). Não tente contornar. Para ler ou alterar o banco, escreva um script Python que eu rodo no meu PC e cujo output eu colo aqui, seguindo o padrão de `ferramentas_scripts.md`: dry-run, confirmação `s/n`, antes e depois.
 
 ## Suas obrigações (regras de trabalho)

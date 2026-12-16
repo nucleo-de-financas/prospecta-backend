@@ -13,7 +13,7 @@ O sistema tem duas peças que vivem no GitHub:
 | **Backend** | `main.py` (~1.480 linhas, um arquivo só) | Busca preços, calcula a cota todo dia às 18h, guarda tudo no PostgreSQL e expõe uma API REST | Railway (plano Hobby, pago), com deploy automático a cada push no GitHub (~1–2 min) |
 | **Hub** | `Prospecta_Hub_XX.html` (~2.960 linhas, HTML + CSS + JS num arquivo só) | Painel de gestão: dashboard, carteira, performance, risco, calendário, carta etc. Lê a API e mostra os dados | **GitHub Pages**: o site é atualizado sozinho a cada commit do HTML no repositório |
 
-- URL da API: `https://web-production-5cacc.up.railway.app`
+- URL da API: `https://web-production-9a18564a.up.railway.app`
 - Stack do backend: FastAPI + PostgreSQL (psycopg2) + APScheduler + yfinance + requests
 - O Hub não tem build nem framework. É HTML puro com Chart.js 4.4.0 via CDN.
 - O login do Hub é fixo no HTML (`LOGIN_USER` / `LOGIN_PASS`, perto da linha 320).

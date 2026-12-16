@@ -7,10 +7,15 @@ Gestor a partir de dez/2026: Bruno Kline. Escreva sempre em português.
 ## Onde está cada coisa
 
 - **Backend:** este repositório (`nucleo-de-financas/prospecta-backend`), `main.py` (FastAPI + PostgreSQL + APScheduler).
-  Roda no Railway. O batimento de cotas é diário, às 18h (America/Sao_Paulo).
-  API: https://web-production-5cacc.up.railway.app
-- **Hub (frontend):** `nucleo-de-financas/prospecta-hub`, arquivo único `index.html`, publicado pelo GitHub Pages.
-- **Repositórios antigos:** `prospectafim/prospecta-backend` e `prospectafim/prospecta-hub`. Ninguém tem acesso a eles. Foram copiados (fork) para `nucleo-de-financas` em 16/12/2026. Não usar mais.
+  Roda no Railway, na conta `nucleo-de-financas` (projeto "captivating-smile": serviço `web` + `Postgres`).
+  O batimento de cotas é diário, às 18h (America/Sao_Paulo).
+  API: https://web-production-9a18564a.up.railway.app
+- **Hub (frontend):** `nucleo-de-financas/prospecta-hub`, arquivo único `index.html`, publicado pelo GitHub Pages em
+  https://nucleo-de-financas.github.io/prospecta-hub/
+- **Migração (16/12/2026):** ninguém tinha acesso à conta `prospectafim` (GitHub e Railway). Os repositórios foram copiados (fork)
+  para `nucleo-de-financas`, um backend e um Postgres novos foram criados no Railway do Núcleo, e o banco foi copiado do backend
+  antigo (`web-production-5cacc`) pelo endpoint `/api/admin/importar` (protegido por `ADMIN_TOKEN`). A cópia foi conferida
+  linha a linha (427 cotas e todos os preços idênticos). O backend e o Hub antigos (`prospectafim/...`) não devem mais ser usados.
 - **Documentação completa:** `docs/` (leia `docs/00_LEIA_PRIMEIRO.md` primeiro e `docs/estado_atual_fundo.md` para saber onde o fundo está).
 - **Scripts operacionais:** `scripts/` (diagnóstico, P&L de derivativo, cascata, arrays do Hub etc.; ver `docs/ferramentas_scripts.md`).
 

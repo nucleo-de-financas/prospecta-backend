@@ -181,6 +181,15 @@ CARTEIRAS = [
     }),
 ]
 
+# Ativos cotados em USD — FONTE ÚNICA.
+# Todo ativo cujo preço no banco está em dólar PRECISA estar aqui; o retorno
+# dele vira (preço_hoje × USDBRL_hoje) / (preço_ontem × USDBRL_ontem) − 1.
+# Ativo em BRL (B3, Tesouro) NUNCA entra aqui.
+ATIVOS_USD = {
+    "IVV","IAU","STIP","URNM","REMX","CPER","CORN","CANE",
+    "Bitcoin","Swedish Gov Bond","Siemens Bond","AVGO","TTWO",
+}
+
 # Futuros/derivativos
 FUTUROS = {
     "EUR/BRL":  {"entrada": date(2026, 4, 24), "long": False, "notional": 0.08,  "preco_ref": "EURUSD"},
@@ -581,10 +590,7 @@ def run_batimento(data: date = None):
     row_ant = cur.fetchone()
     cota_anterior = float(row_ant["cota"]) if row_ant else 1.0
 
-    ativos_usd = {
-        "IVV","IAU","STIP","URNM","REMX","CPER","CORN","CANE",
-        "Bitcoin","Swedish Gov Bond","Siemens Bond","CURY3","AVGO","TTWO"
-    }
+    ativos_usd = ATIVOS_USD
 
     cur.execute("""
         SELECT preco FROM precos_ativos
@@ -873,10 +879,7 @@ def get_atribuicao(mes: str):
         cota_fim    = float(cotas_mes[-1]['cota'])
         ret_total   = cota_fim / cota_inicio - 1 if cota_inicio > 0 else 0
 
-        ativos_usd = {
-            "IVV","IAU","STIP","URNM","REMX","CPER","CORN","CANE",
-            "Bitcoin","Swedish Gov Bond","Siemens Bond","CURY3_USD","AVGO","TTWO"
-        }
+        ativos_usd = ATIVOS_USD
         TESOUROS_SET = {"LFT 2031", "NTN-B 2029", "NTN-B 2035", "LTN 2032"}
 
         # ── Monta subperiodos do mes ──────────────────────────────────────────
@@ -1070,6 +1073,60 @@ def get_atribuicao(mes: str):
     except Exception as e:
         raise HTTPException(500, str(e))
 
+def get_pesos_meta(data: date) -> dict:
+    """Pesos-alvo da carteira vigente na data."""
+    return dict(get_carteira_vigente(data))
+
+
+def _data_ultimo_rebalance(data: date):
+    d0 = None
+    for data_inicio, _ in CARTEIRAS:
+        if data >= data_inicio:
+            d0 = data_inicio
+        else:
+            break
+    return d0
+
+
+def calcular_pesos_reais(data: date) -> dict:
+    """
+    Peso real de cada ativo hoje, partindo dos pesos-alvo no último rebalance
+    e deixando cada posição andar com o próprio preço (em BRL) desde então.
+    Ativo sem preço no período fica com o peso-alvo.
+    """
+    carteira = get_carteira_vigente(data)
+    d0 = _data_ultimo_rebalance(data)
+    if not carteira or d0 is None:
+        return {}
+    conn = get_conn()
+    cur = conn.cursor()
+
+    def preco_ate(ativo, dt):
+        cur.execute("""
+            SELECT preco FROM precos_ativos
+            WHERE ativo = %s AND data <= %s ORDER BY data DESC LIMIT 1
+        """, (ativo, dt))
+        r = cur.fetchone()
+        return float(r["preco"]) if r else None
+
+    fx0, fx1 = preco_ate("USDBRL", d0), preco_ate("USDBRL", data)
+    valores = {}
+    for ativo, peso in carteira.items():
+        p0, p1 = preco_ate(ativo, d0), preco_ate(ativo, data)
+        fator = 1.0
+        if p0 and p1 and p0 > 0:
+            fator = p1 / p0
+            if ativo in ATIVOS_USD and fx0 and fx1:
+                fator *= fx1 / fx0
+        valores[ativo] = peso * fator
+    cur.close()
+    conn.close()
+    total = sum(valores.values())
+    if total <= 0:
+        return dict(carteira)
+    return {a: v / total for a, v in valores.items()}
+
+
 @app.get("/api/pesos-reais")
 def get_pesos_reais():
     """
@@ -1156,10 +1213,7 @@ def batimento_historico(payload: dict):
         """, (data_obj,))
         row_ant = cur.fetchone()
         cota_anterior = float(row_ant['cota']) if row_ant else 1.0
-        ativos_usd = {
-            "IVV","IAU","STIP","URNM","REMX","CPER","CORN","CANE",
-            "Bitcoin","Swedish Gov Bond","Siemens Bond","CURY3","AVGO","TTWO"
-        }
+        ativos_usd = ATIVOS_USD
         cur.execute("""
             SELECT preco FROM precos_ativos
             WHERE ativo = 'USDBRL' AND data <= %s ORDER BY data DESC LIMIT 1
@@ -1384,8 +1438,9 @@ def inserir_cota_manual(payload: dict):
             SET cota=EXCLUDED.cota,
                 retorno_dia=EXCLUDED.retorno_dia,
                 pl=EXCLUDED.pl
-        """, (data_str, float(cota), float(retorno) if retorno else None,
-              float(pl) if pl else None))
+        """, (data_str, float(cota),
+              float(retorno) if retorno is not None else None,
+              float(pl) if pl is not None else float(cota) * 10_000_000))
         conn.commit()
         cur.close()
         conn.close()

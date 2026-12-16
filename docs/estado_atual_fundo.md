@@ -1,0 +1,95 @@
+# Estado Atual do Prospecta FIM — passagem de bastão (01/12/2026)
+
+Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Kline. **Atualize este arquivo a cada rebalance, derivativo aberto ou encerrado e fechamento de mês.** É o primeiro lugar onde o Claude deve olhar para saber "onde estamos".
+
+---
+
+## Equipe
+
+- **Gestor (a partir de dez/2026):** Bruno Kline, ex-Head de Equities
+- **Gestor até nov/2026:** Davi Ferrari, Diretor de Asset Management, que construiu o Hub e o backend
+- **PMs por área (em `AREA_PM` no Hub):** Renda Fixa: Ishimura · Equities: Bruno (atualizar com o novo head) · Commodities & FX: Henrique
+
+---
+
+## Carteira vigente (desde 27/11/2026)
+
+| Ativo | Peso | Classe (Hub) | Moeda no banco | Observação |
+|---|---|---|---|---|
+| LFT 2031 | 33,0% | RF Brasil | R$ (PU via Selic) | Funding dos rebalances recentes |
+| NTN-B 2029 | 19,5% | RF Brasil | R$ (PU via Selic*) | |
+| NTN-B 2035 | 14,5% | RF Brasil | R$ (PU via Selic*) | |
+| IVV | 7,5% | Ações Globais | **US$ (IVV americano)** | Nunca usar IVVB11 |
+| BOVA11 | 7,0% | Ações BR | R$ | Entrada em 27/11/2026 com o IBOV a 166.698,56 pts |
+| AVGO | 3,0% | Ações Globais | US$ | Entrada em 03/11/2026 |
+| TTWO | 3,0% | Ações Globais | US$ | Entrada em 19/11/2026 a US$ 212,64 |
+| STIP | 3,0% | RF Global | US$ | |
+| IAU | 3,0% | Commodities | US$ | |
+| CPER | 2,5% | Commodities | US$ | |
+| CANE | 2,0% | Commodities | US$ | |
+| REMX | 2,0% | Ações Globais | US$ | |
+| **Total** | **100%** | | | |
+
+\* As NTN-Bs não são marcadas a mercado: o PU anda pela Selic (aproximação do backend).
+
+---
+
+## Derivativos abertos (exibidos no Hub; o P&L entra na cota só no encerramento)
+
+| Posição | Entrada | Estrutura | Plano |
+|---|---|---|---|
+| EUR/BRL vendido | 24/04/2026 | Nocional 4% (realização parcial em 06/10 a 5,5885, +0,19% do PL) | Espera real forte contra o euro |
+| MXN/CAD comprado | 27/04/2026 | Nocional 3% (tese do BRAM 2026) | Peso mexicano forte |
+| USD/BRL Long | 16/09/2026, ampliado em 26/10 a 5,4100 | Nocional 20% | Hedge pós-eleição (vitória de Lula) |
+| 5s10s IRS Steepener (USD) | 16/09/2026 | Recebe fixo 5Y USD 9,5M a 4,79% / paga fixo 10Y USD 5M a 4,94–4,97%; DV01 ≈ USD 4.250/bp; margem 12,6% | Spread 15 → 35 bps, stop em 5 bps, prazo de 6 meses |
+| IBOVL210/220 Bull Spread | 02/10/2026 | Compra 2.000 IBOVL210 a 3.830 / vende 2.000 IBOVL220 a 1.735; custo líquido R$ 41.900 (0,36% do PL); ganho máximo R$ 158.100 (1,35% do PL); break-even no IBOV 212.095 | **Vence em dez/26: lançar o P&L no vencimento** |
+| Long SONIA 3M U27 (SO3U27, ICE) | 10/11/2026 | Compra de 30 contratos a 95,190 (4,81%), £30M de nocional, £750/bp, horizonte de 9 meses | Alvo 4,60% (+£15.750 bruto ≈ +0,97% do PL); stop 5,00% / 95,000 (−£14.250 ≈ −0,98%) |
+
+## Encerrados recentes
+
+- **DI Steepener jan28/jan31:** de 26/10 a 02/11/2026. Vendeu 123 DI1F28 a 14,875% e comprou 55 DI1F31 a 15,220%; saiu a 14,465% / 15,195%. Spread de 34,5 → 73,0 bps (+38,5 bps), P&L de **+R$ 103.373,90 (+0,90% do PL)**, lançado em outubro (02/11 é feriado).
+- **Bitcoin:** encerrado em 27/11/2026, quando o 1% foi para o BOVA11.
+- **Ações BR (BOVA11, UTLL11, RAIL3, CURY3, ITUB4, SMAL11, RENT3):** zeradas em 26/10/2026, depois da eleição.
+- **USD/JPY vendido (JAPQ26):** tático, fechado perto de zero.
+
+---
+
+## Linha do tempo das carteiras (resumo de `CARTEIRAS`)
+
+- **30/04/2025:** início com LFT, NTN-B 2029, IAU e IVV
+- **29/08/2025:** concentração em LTN 2032 + IVV + IAU
+- **30/09 e 31/10/2025:** entram BOVA11, URNM, REMX, Bitcoin e CPER
+- **20/03/2026:** diversificação com NTN-B 2040, LFT, STIP e RAIL3
+- **24/04/2026:** entram Swedish Gov Bond, Siemens Bond, UTLL11, CORN e CANE
+- **29/05/2026:** nova base de RF (LFT 2031, NTN-B 2029 e NTN-B 2035)
+- **06/08/2026:** saem os bonds europeus, entra CURY3
+- **set/2026:** realização de milho (CORN) e urânio (URNM), corte de UTLL11 e aumento de BOVA11. Hedge eleitoral em USD/BRL.
+- **07–09/10/2026:** entram ITUB4, SMAL11 e RENT3 (tese de vitória de Flávio Bolsonaro no 2º turno de 25/10)
+- **26/10/2026:** zeragem de ações BR depois da vitória de Lula; tudo para LFT 2031 (48,5%); USD/BRL vai a 20%
+- **03/11/2026:** IVV 7,5% e AVGO 3% (LFT de 48,5% para 42%)
+- **19/11/2026:** TTWO 3% (LFT de 42% para 39%)
+- **27/11/2026:** BOVA11 7%; Bitcoin zerado; LFT de 39% para 33%
+
+---
+
+## Performance (referência)
+
+- Retornos oficiais de abr/25 a mai/26 (planilha do fundo): +0,3 · +1,1 · +0,6 · +1,4 · +0,5 · +0,9 · **+8,0** · +1,5 · +1,1 · **+3,8** · +0,6 · **−4,1** · +1,9 · +0,4 (%)
+- 09/09/2026: cota 1,160070 (+16,01%)
+- Out/2026: −1,55% (decisão do gestor, choque pós-eleição)
+- Meados de nov/2026: acumulado de ~+19,7% depois da diluição do salto do IVV (ver `problemas_frequentes.md`, item 3). Nessa diluição, cada mês de abr/25 a out/26 foi multiplicado pelo mesmo fator (estimado em cerca de +0,25 p.p. por mês, sem conferência no banco). Por isso os retornos mensais no banco ficam um pouco acima dos valores listados.
+- **Fonte da verdade para números atuais: o banco** (`/api/metricas`, `diagnostico.py`), não este arquivo.
+
+---
+
+## Pendências na passagem (em ordem)
+
+1. **Subir no GitHub o `main.py` e o Hub de 01/12/2026** (pacote de passagem). Eles trazem BOVA11/Bitcoin/LFT de 27/11, a lista única `ATIVOS_USD`, o `/api/pesos-reais` funcionando, a correção do `cota-manual` e as correções do Hub (classe do BOVA11, meses da atribuição, lixo no fim do arquivo).
+2. Rodar `recalcular_retorno_dia.py` uma vez (`retorno_dia` vazio no histórico).
+3. **Fechar novembro/2026:** cadastrar o CDI de jun–nov/26 no banco, rodar `gerar_arrays_hub.py` e atualizar os arrays do Hub. Os arrays atuais estão desatualizados desde 03/11 e não refletem a diluição.
+4. Conferir a série do IVV de nov/26 (`conferir_serie_ativo.py`): tudo em US$ e sem valores ~R$ 450 de IVVB11.
+5. Conferir se existe cota em 20/11/2026 (feriado) e apagar se houver.
+6. Lançar o P&L do IBOV Bull Spread no vencimento de dez/26.
+7. Criar o calendário macro de 2027 no Hub (`EVENTS_2026` / `FUND_EVENTS`).
+8. Atualizar o `AREA_PM` com a nova estrutura de PMs.
+9. Desejável: persistir atas, teses, trainees e pendências no backend; marcar NTN-B a mercado; mover chaves para variáveis de ambiente; montar a lâmina no padrão Impactus.

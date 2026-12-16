@@ -1450,6 +1450,78 @@ def inserir_cota_manual(payload: dict):
     except Exception as e:
         raise HTTPException(500, str(e))
 
+# ─────────────────────────────────────────────
+# MIGRAÇÃO (dez/2026) — copia o banco do backend antigo via API
+# ─────────────────────────────────────────────
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")
+ORIGEM_PADRAO = "https://web-production-5cacc.up.railway.app"
+
+
+@app.post("/api/admin/importar")
+def importar_de_backend_antigo(payload: dict):
+    """
+    Copia cotas, CDI e preços de outro backend Prospecta (o antigo) para este banco.
+    Payload: {"token": ADMIN_TOKEN, "origem": URL opcional, "ativos_extra": [..] opcional}
+    Idempotente: pode rodar de novo; sobrescreve pelos valores da origem.
+    """
+    from urllib.parse import quote
+    if not ADMIN_TOKEN or payload.get("token") != ADMIN_TOKEN:
+        raise HTTPException(403, "token inválido")
+    origem = (payload.get("origem") or ORIGEM_PADRAO).rstrip("/")
+    ativos = (set(YAHOO_TICKERS.values())
+              | {a for _, c in CARTEIRAS for a in c}
+              | {"USDBRL", "EURUSD", "MXNCAD"}
+              | set(payload.get("ativos_extra") or []))
+    s = requests.Session()
+
+    def baixar(path):
+        r = s.get(origem + path, timeout=90)
+        r.raise_for_status()
+        return r.json()
+
+    cotas = baixar("/api/cotas?limit=100000")
+    cdi = baixar("/api/cdi")
+    precos = {}
+    for a in sorted(ativos):
+        try:
+            precos[a] = baixar(f"/api/precos/{quote(a)}?limit=100000")
+        except Exception as e:
+            logger.warning(f"importar: falhou {a}: {e}")
+
+    conn = get_conn()
+    cur = conn.cursor()
+    for c in cotas:
+        cur.execute("""
+            INSERT INTO cotas_diarias (data, cota, retorno_dia, pl)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (data) DO UPDATE
+            SET cota=EXCLUDED.cota, retorno_dia=EXCLUDED.retorno_dia, pl=EXCLUDED.pl
+        """, (c["data"], c["cota"], c.get("retorno_dia"), c.get("pl")))
+    for r in cdi:
+        cur.execute("""
+            INSERT INTO cdi_mensal (mes, taxa) VALUES (%s, %s)
+            ON CONFLICT (mes) DO UPDATE SET taxa = EXCLUDED.taxa
+        """, (r["mes"], r["taxa"]))
+    n_precos = 0
+    for a, lista in precos.items():
+        for p in lista:
+            cur.execute("""
+                INSERT INTO precos_ativos (data, ativo, preco, fonte)
+                VALUES (%s, %s, %s, %s)
+                ON CONFLICT (data, ativo) DO UPDATE
+                SET preco = EXCLUDED.preco, fonte = EXCLUDED.fonte
+            """, (p["data"], a, p["preco"], p.get("fonte")))
+            n_precos += 1
+    conn.commit()
+    cur.close()
+    conn.close()
+    return {
+        "ok": True, "origem": origem,
+        "cotas": len(cotas), "cdi": len(cdi), "precos": n_precos,
+        "ativos": {a: len(v) for a, v in precos.items() if v},
+    }
+
+
 @app.get("/api/status")
 def get_status():
     """Retorna status do sistema e última atualização."""

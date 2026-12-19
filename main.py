@@ -1412,6 +1412,74 @@ def get_precos(ativo: str, limit: int = 30):
         raise HTTPException(500, str(e))
 
 
+# ─────────────────────────────────────────────
+# NOTÍCIAS dos ativos da carteira (aba Gestão → Notícias do Hub)
+# ─────────────────────────────────────────────
+_noticias_cache: dict = {"ts": 0.0, "dados": None}
+NOTICIAS_TTL = 30 * 60  # segundos
+
+
+def _noticias_yahoo(ticker: str, qtd: int = 8) -> list:
+    """Notícias recentes de um ticker pela busca do Yahoo Finance."""
+    r = requests.get(
+        "https://query2.finance.yahoo.com/v1/finance/search",
+        params={"q": ticker, "quotesCount": 0, "newsCount": qtd},
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=10,
+    )
+    r.raise_for_status()
+    return r.json().get("news") or []
+
+
+@app.get("/api/noticias")
+def get_noticias(limite: int = 40):
+    """
+    Notícias recentes dos ativos da carteira vigente (os que têm ticker no Yahoo; Tesouro fica de fora).
+    Resposta: {"atualizado": ISO, "itens": [{ativo, ticker, titulo, fonte, link, data, ts}], "falhas": [ativo]}
+    Cache de 30 min para não bater no Yahoo a cada visita.
+    """
+    import time
+    agora = time.time()
+    if _noticias_cache["dados"] and agora - _noticias_cache["ts"] < NOTICIAS_TTL:
+        d = _noticias_cache["dados"]
+        return {**d, "itens": d["itens"][:limite]}
+
+    nome_para_ticker = {v: k for k, v in YAHOO_TICKERS.items()}
+    carteira = get_carteira_vigente(date.today())
+    ativos = [a for a, p in sorted(carteira.items(), key=lambda x: -x[1]) if p > 0 and a in nome_para_ticker]
+
+    itens, vistos, falhas = [], set(), []
+    for ativo in ativos:
+        ticker = nome_para_ticker[ativo]
+        try:
+            noticias = _noticias_yahoo(ticker)
+        except Exception as e:
+            logger.warning(f"noticias: falhou {ticker}: {e}")
+            falhas.append(ativo)
+            continue
+        for n in noticias:
+            chave = n.get("uuid") or n.get("link")
+            titulo = (n.get("title") or "").strip()
+            if not chave or not titulo or chave in vistos:
+                continue
+            vistos.add(chave)
+            ts = int(n.get("providerPublishTime") or 0)
+            itens.append({
+                "ativo": ativo,
+                "ticker": ticker,
+                "titulo": titulo,
+                "fonte": n.get("publisher") or "",
+                "link": n.get("link") or "",
+                "data": datetime.utcfromtimestamp(ts).isoformat() + "Z" if ts else None,
+                "ts": ts,
+            })
+    itens.sort(key=lambda x: x["ts"], reverse=True)
+    dados = {"atualizado": datetime.utcnow().isoformat() + "Z", "itens": itens, "falhas": falhas}
+    if itens:
+        _noticias_cache.update(ts=agora, dados=dados)
+    return {**dados, "itens": itens[:limite]}
+
+
 @app.get("/ping")
 def ping():
     """Keep-alive para Render free tier."""

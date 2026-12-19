@@ -305,6 +305,94 @@ def _seed_cdi():
     conn.close()
 
 # ─────────────────────────────────────────────
+# CDI automático (Banco Central, SGS)
+#   série 4391 = CDI acumulado no mês (% a.m.), para meses fechados
+#   série 12   = CDI diário (% a.d.), para o mês corrente (parcial, acumulado até hoje)
+# ─────────────────────────────────────────────
+BCB_SGS = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados"
+
+
+def _bcb_serie(serie: int, ini: date, fim: date) -> list:
+    r = requests.get(
+        BCB_SGS.format(serie=serie),
+        params={"formato": "json", "dataInicial": ini.strftime("%d/%m/%Y"), "dataFinal": fim.strftime("%d/%m/%Y")},
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=20,
+    )
+    r.raise_for_status()
+    return r.json()
+
+
+def fetch_bcb_cdi(mes: str) -> Optional[float]:
+    """CDI do mês 'YYYY-MM' em decimal (0.0105 = 1,05%). Mês corrente: acumulado até hoje."""
+    try:
+        ano, m = int(mes[:4]), int(mes[5:7])
+        ini = date(ano, m, 1)
+        fim = (date(ano + (m == 12), m % 12 + 1, 1) - timedelta(days=1))
+        hoje = date.today()
+        if ini > hoje:
+            return None
+        if fim < hoje.replace(day=1):  # mês fechado
+            dados = _bcb_serie(4391, ini, fim)
+            if dados:
+                return round(float(dados[-1]["valor"]) / 100, 6)
+        dados = _bcb_serie(12, ini, min(fim, hoje))  # mês corrente (ou 4391 ainda sem o mês)
+        if not dados:
+            return None
+        acum = 1.0
+        for d in dados:
+            acum *= 1 + float(d["valor"]) / 100
+        return round(acum - 1, 6)
+    except Exception as e:
+        logger.warning(f"BCB CDI {mes}: {e}")
+        return None
+
+
+def atualizar_cdi(meses_atras: int = 12) -> dict:
+    """
+    Completa o cdi_mensal com o CDI do BCB: meses que faltam, o mês anterior (troca o parcial
+    pelo fechado) e o mês corrente (parcial). Meses antigos já cadastrados não são alterados.
+    """
+    hoje = date.today()
+    gravados = {}
+    a, m = hoje.year, hoje.month
+    meses = []
+    for _ in range(meses_atras + 1):
+        meses.append(f"{a:04d}-{m:02d}")
+        a, m = (a - 1, 12) if m == 1 else (a, m - 1)
+    inicio_fundo = "2025-05"
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute("SELECT mes FROM cdi_mensal")
+    existentes = {str(r["mes"])[:7] for r in cur.fetchall()}
+    recentes = set(sorted(meses)[-2:])  # mês anterior e mês corrente
+    for mes in sorted(meses):
+        if mes < inicio_fundo or (mes in existentes and mes not in recentes):
+            continue
+        taxa = fetch_bcb_cdi(mes)
+        if taxa is None:
+            continue
+        cur.execute("""
+            INSERT INTO cdi_mensal (mes, taxa) VALUES (%s, %s)
+            ON CONFLICT (mes) DO UPDATE SET taxa = EXCLUDED.taxa
+        """, (mes, taxa))
+        gravados[mes] = taxa
+    conn.commit()
+    cur.close()
+    conn.close()
+    logger.info(f"CDI atualizado do BCB: {gravados}")
+    return gravados
+
+
+@app.post("/api/cdi/atualizar")
+def api_atualizar_cdi(meses_atras: int = 12):
+    """Busca o CDI no BCB e grava os últimos meses (o mês corrente fica parcial até fechar)."""
+    try:
+        return {"ok": True, "gravados": atualizar_cdi(meses_atras)}
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+# ─────────────────────────────────────────────
 # BUSCA DE PREÇOS
 # ─────────────────────────────────────────────
 def fetch_yahoo_single(ticker: str) -> Optional[float]:
@@ -1272,6 +1360,9 @@ def startup():
         init_db()
         scheduler = BackgroundScheduler(timezone="America/Sao_Paulo")
         scheduler.add_job(run_batimento, "cron", hour=18, minute=0)
+        scheduler.add_job(atualizar_cdi, "cron", hour=18, minute=30)
+        import threading
+        threading.Thread(target=atualizar_cdi, daemon=True).start()  # uma vez ao subir
         scheduler.start()
         logger.info("Scheduler started — batimento às 18h todo dia útil")
 

@@ -1,6 +1,6 @@
 # Pacote de passagem de bastão — Prospecta FIM
 
-De **Davi Ferrari** (Diretor de Asset Management até nov/2026) para **Bruno Kline** (gestor do fundo a partir de dez/2026). Data: 01/12/2026.
+De **Davi Ferrari** (Diretor de Asset Management até nov/2026) para **Bruno Clini** (gestor do fundo a partir de dez/2026). Data: 01/12/2026.
 
 Este pacote existe para que você e o seu Claude consigam operar o Hub e o backend exatamente do ponto em que paramos, e evoluir a partir daí.
 

@@ -2,7 +2,7 @@
 
 Fundo multimercado acadêmico do Núcleo de Finanças do Insper (benchmark CDI).
 Início em 30/04/2025, cota 1,0, PL R$ 10M (PL = cota × 10M, sem aplicações nem resgates).
-Gestor a partir de dez/2026: Bruno Kline. Escreva sempre em português.
+Gestor a partir de dez/2026: Bruno Clini. Escreva sempre em português.
 
 ## Onde está cada coisa
 

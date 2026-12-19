@@ -1,6 +1,6 @@
 # Infraestrutura — Backend e Hub do Prospecta FIM
 
-Referência técnica completa para quem (pessoa ou Claude) for mexer no sistema. Atualizado em 01/12/2026, na passagem de Davi Ferrari para Bruno Kline.
+Referência técnica completa para quem (pessoa ou Claude) for mexer no sistema. Atualizado em 01/12/2026, na passagem de Davi Ferrari para Bruno Clini.
 
 ---
 

@@ -1431,10 +1431,47 @@ def _noticias_yahoo(ticker: str, qtd: int = 8) -> list:
     return r.json().get("news") or []
 
 
+# Ativos sem notícias no Yahoo: busca no Google Notícias (português).
+# chave = rótulo exibido no Hub; ativos = quando qualquer um deles está na carteira, a busca entra.
+NOTICIAS_BR = {
+    "BOVA11":  {"ativos": {"BOVA11"}, "busca": "Ibovespa"},
+    "Tesouro": {"ativos": {"LFT 2031", "NTN-B 2029", "NTN-B 2035", "LTN 2032"},
+                "busca": '"Tesouro Direto" OR "títulos públicos" OR "juros futuros"'},
+}
+
+
+def _noticias_google(busca: str, qtd: int = 8) -> list:
+    """Notícias recentes do Google Notícias (RSS, Brasil, português), já no formato do Yahoo."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    r = requests.get(
+        "https://news.google.com/rss/search",
+        params={"q": busca + " when:7d", "hl": "pt-BR", "gl": "BR", "ceid": "BR:pt-419"},
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=10,
+    )
+    r.raise_for_status()
+    out = []
+    for item in ET.fromstring(r.content).iter("item"):
+        titulo = (item.findtext("title") or "").strip()
+        fonte = (item.findtext("source") or "").strip()
+        if fonte and titulo.endswith(" - " + fonte):
+            titulo = titulo[: -len(" - " + fonte)].strip()
+        try:
+            ts = int(parsedate_to_datetime(item.findtext("pubDate")).timestamp())
+        except Exception:
+            ts = 0
+        out.append({"uuid": item.findtext("guid") or item.findtext("link"), "title": titulo,
+                    "publisher": fonte, "link": item.findtext("link") or "", "providerPublishTime": ts})
+    out.sort(key=lambda n: n["providerPublishTime"], reverse=True)
+    return out[:qtd]
+
+
 @app.get("/api/noticias")
 def get_noticias(limite: int = 40):
     """
-    Notícias recentes dos ativos da carteira vigente (os que têm ticker no Yahoo; Tesouro fica de fora).
+    Notícias recentes dos ativos da carteira vigente: Yahoo Finance para os ativos com ticker lá;
+    Google Notícias (em português) para BOVA11 e Tesouro (NOTICIAS_BR).
     Resposta: {"atualizado": ISO, "itens": [{ativo, ticker, titulo, fonte, link, data, ts}], "falhas": [ativo]}
     Cache de 30 min para não bater no Yahoo a cada visita.
     """
@@ -1446,15 +1483,21 @@ def get_noticias(limite: int = 40):
 
     nome_para_ticker = {v: k for k, v in YAHOO_TICKERS.items()}
     carteira = get_carteira_vigente(date.today())
-    ativos = [a for a, p in sorted(carteira.items(), key=lambda x: -x[1]) if p > 0 and a in nome_para_ticker]
+    na_carteira = {a for a, p in carteira.items() if p > 0}
+    buscas = []  # (rótulo, ticker, função)
+    for rotulo, cfg in NOTICIAS_BR.items():
+        if cfg["ativos"] & na_carteira:
+            buscas.append((rotulo, "", lambda b=cfg["busca"]: _noticias_google(b)))
+    for ativo, _ in sorted(carteira.items(), key=lambda x: -x[1]):
+        if ativo in na_carteira and ativo in nome_para_ticker and ativo not in NOTICIAS_BR:
+            buscas.append((ativo, nome_para_ticker[ativo], lambda t=nome_para_ticker[ativo]: _noticias_yahoo(t)))
 
     itens, vistos, falhas = [], set(), []
-    for ativo in ativos:
-        ticker = nome_para_ticker[ativo]
+    for ativo, ticker, buscar in buscas:
         try:
-            noticias = _noticias_yahoo(ticker)
+            noticias = buscar()
         except Exception as e:
-            logger.warning(f"noticias: falhou {ticker}: {e}")
+            logger.warning(f"noticias: falhou {ativo}: {e}")
             falhas.append(ativo)
             continue
         for n in noticias:

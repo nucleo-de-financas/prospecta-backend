@@ -1,4 +1,4 @@
-# Atualização de 16/12/2026 (gestor: Bruno Kline)
+# Atualização de 16/12/2026 (gestor: Bruno Clini)
 
 - **Migração da infraestrutura.** Ninguém tinha acesso à conta `prospectafim` (GitHub e Railway). Os repositórios foram
   copiados para `nucleo-de-financas/prospecta-backend` e `nucleo-de-financas/prospecta-hub`, e o backend passou a rodar no
@@ -14,13 +14,13 @@
 
 # Estado Atual do Prospecta FIM — passagem de bastão (01/12/2026)
 
-Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Kline. **Atualize este arquivo a cada rebalance, derivativo aberto ou encerrado e fechamento de mês.** É o primeiro lugar onde o Claude deve olhar para saber "onde estamos".
+Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Clini. **Atualize este arquivo a cada rebalance, derivativo aberto ou encerrado e fechamento de mês.** É o primeiro lugar onde o Claude deve olhar para saber "onde estamos".
 
 ---
 
 ## Equipe
 
-- **Gestor (a partir de dez/2026):** Bruno Kline, ex-Head de Equities
+- **Gestor (a partir de dez/2026):** Bruno Clini, ex-Head de Equities
 - **Gestor até nov/2026:** Davi Ferrari, Diretor de Asset Management, que construiu o Hub e o backend
 - **PMs por área (em `AREA_PM` no Hub):** Renda Fixa: Ishimura · Equities: Bruno (atualizar com o novo head) · Commodities & FX: Henrique
 
@@ -92,6 +92,7 @@ Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Kl
 - 09/09/2026: cota 1,160070 (+16,01%)
 - Out/2026: −1,55% (decisão do gestor, choque pós-eleição)
 - Meados de nov/2026: acumulado de ~+19,7% depois da diluição do salto do IVV (ver `problemas_frequentes.md`, item 3). Nessa diluição, cada mês de abr/25 a out/26 foi multiplicado pelo mesmo fator (estimado em cerca de +0,25 p.p. por mês, sem conferência no banco). Por isso os retornos mensais no banco ficam um pouco acima dos valores listados.
+- 18/12/2026: cotas de dentro do mês de abr/25–mai/26 corrigidas (fechamentos iguais). Retornos mensais no banco: abr/25 +0,51 · +1,31 · +0,81 · +1,61 · +0,71 · +1,11 · **+8,23** · +1,71 · +1,31 · **+4,02** · +0,81 · **−3,90** · +2,11 · +0,61 · jun/26 −3,58 · −0,89 · +2,05 · −0,08 · out/26 −1,34 · nov/26 +0,96 (%). Acumulado em 17/12/2026: +18,77% (cota 1,193724, base 1,005103 do primeiro registro; +19,37% sobre a cota 1,0). Máx. drawdown −6,62%, vol 6,19%.
 - **Fonte da verdade para números atuais: o banco** (`/api/metricas`, `diagnostico.py`), não este arquivo.
 
 ---

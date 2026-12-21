@@ -106,7 +106,8 @@ O `/api/atribuicao` calcula a contribuição de cada ativo com os **preços** do
 ## 8. Erros de dados externos
 
 - **yfinance devolve MultiIndex:** nas versões novas, `df["Close"]` é um DataFrame. Use `raw = df["Close"]; if hasattr(raw, "columns"): raw = raw.iloc[:, 0]`. Sem isso aparece `TypeError: unsupported format string passed to Series.__format__`.
-- **API do Tesouro Direto:** falha em silêncio no Railway e foi abandonada. O PU agora é calculado pela Selic do BCB.
+- **API do Tesouro Direto:** falha em silêncio no Railway e foi abandonada. O PU oficial vem da planilha do Tesouro Transparente (`PrecoTaxaTesouroDireto.csv`, sai com um dia útil de atraso); se ela cair, o batimento segue com o provisório pela Selic e a Saúde dos dados acusa a divergência.
+- **NTN-B 2029:** o Tesouro Direto não tem NTN-B 2029 com cupom. A série do banco segue o Tesouro IPCA+ 2029. Entre jun e out/2026 ela esteve uns 18% acima (outra fonte) e voltou para o IPCA+ 2029 em 08/11/2026 (queda de 13,55% no preço, que não entrou na cota porque é antes da âncora).
 - **ANBIMA:** o sandbox dá 403, e o acesso de produção depende de aprovação manual. Não está em uso.
 - **Timeout do Railway em loops longos:** use retry com espera crescente (o `post()` de `_comum.py` já faz isso).
 

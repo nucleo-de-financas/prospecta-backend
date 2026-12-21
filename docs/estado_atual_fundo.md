@@ -30,9 +30,9 @@ Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Cl
 
 | Ativo | Peso | Classe (Hub) | Moeda no banco | Observação |
 |---|---|---|---|---|
-| LFT 2031 | 33,0% | RF Brasil | R$ (PU via Selic) | Funding dos rebalances recentes |
-| NTN-B 2029 | 19,5% | RF Brasil | R$ (PU via Selic*) | |
-| NTN-B 2035 | 14,5% | RF Brasil | R$ (PU via Selic*) | |
+| LFT 2031 | 33,0% | RF Brasil | R$ (PU oficial*) | Funding dos rebalances recentes |
+| NTN-B 2029 | 19,5% | RF Brasil | R$ (PU oficial*) | Série do Tesouro IPCA+ 2029 (sem cupom) |
+| NTN-B 2035 | 14,5% | RF Brasil | R$ (PU oficial*) | Cupom em 15/05 e 15/11 somado ao retorno |
 | IVV | 7,5% | Ações Globais | **US$ (IVV americano)** | Nunca usar IVVB11 |
 | BOVA11 | 7,0% | Ações BR | R$ | Entrada em 27/11/2026 com o IBOV a 166.698,56 pts |
 | AVGO | 3,0% | Ações Globais | US$ | Entrada em 03/11/2026 |
@@ -44,7 +44,7 @@ Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Cl
 | REMX | 2,0% | Ações Globais | US$ | |
 | **Total** | **100%** | | | |
 
-\* As NTN-Bs não são marcadas a mercado: o PU anda pela Selic (aproximação do backend).
+\* Marcação a mercado pelo PU Base Manhã do Tesouro Transparente. Às 18h o PU do dia ainda não saiu, então o batimento usa um provisório (PU anterior × Selic do dia); a conciliação das 10h e das 17h40 do dia seguinte troca pelo oficial e corrige a última cota. Até dez/2026 as NTN-Bs andavam pela Selic com marcações semanais.
 
 ---
 

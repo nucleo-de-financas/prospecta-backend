@@ -511,13 +511,19 @@ def get_anbima_token() -> Optional[str]:
         return None
 
 
+_tesouro_fontes: dict = {}   # ativo -> 'tesouro_oficial' (PU do Tesouro) ou 'tesouro' (provisório pela Selic)
+
+
 def fetch_anbima_pu(data_ref: date) -> dict:
     """
-    Calcula PUs dos Tesouros via BCB API (Selic over diária).
-    LFT: PU_hoje = PU_ontem * (1 + taxa_selic_dia/100)
-    NTN-B: idem como proxy conservador
+    PUs dos Tesouros (apesar do nome, não usa a ANBIMA).
+    1. Se o PU oficial do dia já saiu no Tesouro Transparente, usa ele (marcação a mercado).
+    2. Senão (o normal às 18h, porque a planilha sai com um dia de atraso), PU provisório:
+       PU_ontem * (1 + Selic over do dia). A conciliação da manhã seguinte troca pelo oficial.
     """
     precos = {}
+    _tesouro_fontes.clear()
+    oficiais = td_precos_oficiais()
 
     try:
         # ── Busca taxa Selic over do dia via BCB ──
@@ -561,6 +567,12 @@ def fetch_anbima_pu(data_ref: date) -> dict:
         for titulo, nome in [('LFT 2031', 'LFT 2031'),
                               ('NTN-B 2029', 'NTN-B 2029'),
                               ('NTN-B 2035', 'NTN-B 2035')]:
+            pu_oficial = (oficiais.get(nome) or {}).get(data_ref)
+            if pu_oficial:
+                precos[nome] = pu_oficial
+                _tesouro_fontes[nome] = "tesouro_oficial"
+                logger.info(f"{nome}: PU oficial {pu_oficial} ({data_ref})")
+                continue
             cur.execute("""
                 SELECT preco, data FROM precos_ativos
                 WHERE ativo = %s AND data < %s
@@ -576,6 +588,7 @@ def fetch_anbima_pu(data_ref: date) -> dict:
                 # (simplificado: aplica 1 vez a taxa — ok para dias consecutivos)
                 pu_novo = round(pu_ant * (1 + taxa_selic / 100), 6)
                 precos[nome] = pu_novo
+                _tesouro_fontes[nome] = "tesouro"
                 logger.info(f"{nome}: {pu_ant} ({data_ant}) → {pu_novo} (+{taxa_selic}%)")
             else:
                 logger.warning(f"{nome}: sem PU anterior no banco para {data_ref}")
@@ -618,9 +631,12 @@ def run_batimento(data: date = None):
     if data is None:
         data = date.today()
 
-    # Pula fins de semana
+    # Pula fins de semana e feriados nacionais (sem cota em dia sem pregão)
     if data.weekday() >= 5:
         logger.info(f"Batimento ignorado — fim de semana: {data}")
+        return
+    if data in feriados_br(data.year):
+        logger.info(f"Batimento ignorado — feriado ({feriados_br(data.year)[data]}): {data}")
         return
 
     logger.info(f"=== Batimento: {data} ===")
@@ -659,7 +675,8 @@ def run_batimento(data: date = None):
             if last and abs(float(last["preco"]) - float(preco)) < 0.01:
                 logger.warning(f"PU congelado rejeitado: {ativo} = {preco}")
                 continue
-        fonte = "yahoo" if ativo in yahoo_precos else ("tesouro" if ativo in tesouro_precos else "manual")
+        fonte = "yahoo" if ativo in yahoo_precos else (
+            _tesouro_fontes.get(ativo, "tesouro") if ativo in tesouro_precos else "manual")
         cur.execute("""
             INSERT INTO precos_ativos (data, ativo, preco, fonte)
             VALUES (%s, %s, %s, %s)
@@ -697,12 +714,12 @@ def run_batimento(data: date = None):
     retorno_total = 0.0
     for ativo, peso in carteira.items():
         cur.execute("""
-            SELECT preco FROM precos_ativos
+            SELECT preco, data FROM precos_ativos
             WHERE ativo = %s AND data <= %s ORDER BY data DESC LIMIT 1
         """, (ativo, data))
         ph = cur.fetchone()
         cur.execute("""
-            SELECT preco FROM precos_ativos
+            SELECT preco, data FROM precos_ativos
             WHERE ativo = %s AND data < %s ORDER BY data DESC LIMIT 1
         """, (ativo, data))
         pa = cur.fetchone()
@@ -715,7 +732,8 @@ def run_batimento(data: date = None):
         if ativo in ativos_usd and usdbrl_h and usdbrl_a and usdbrl_a > 0:
             ret = (ph_v * usdbrl_h) / (pa_v * usdbrl_a) - 1
         else:
-            ret = ph_v / pa_v - 1
+            # NTN-B com cupom: o PU cai no dia do cupom, mas o cupom é dinheiro do fundo
+            ret = (ph_v + cupom_ntnb(ativo, pa["data"], ph["data"])) / pa_v - 1
         retorno_total += peso * ret
 
     nova_cota = round(cota_anterior * (1 + retorno_total), 10)
@@ -1354,6 +1372,443 @@ def batimento_historico(payload: dict):
     except Exception as e:
         raise HTTPException(500, str(e))
 
+# ─────────────────────────────────────────────
+# CALENDÁRIO (feriados nacionais, padrão ANBIMA)
+# ─────────────────────────────────────────────
+ANCORA_HISTORICO = date(2026, 11, 18)   # antes disso o histórico não é recalculado (CLAUDE.md, regra 4)
+
+
+def _pascoa(ano: int) -> date:
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31
+    dia = (h + l - 7 * m + 114) % 31 + 1
+    return date(ano, mes, dia)
+
+
+_feriados_cache: dict = {}
+
+
+def feriados_br(ano: int) -> dict:
+    """Feriados nacionais (calendário ANBIMA): {data: nome}."""
+    if ano not in _feriados_cache:
+        p = _pascoa(ano)
+        f = {
+            date(ano, 1, 1): "Confraternização Universal",
+            p - timedelta(days=48): "Carnaval",
+            p - timedelta(days=47): "Carnaval",
+            p - timedelta(days=2): "Sexta-feira Santa",
+            date(ano, 4, 21): "Tiradentes",
+            date(ano, 5, 1): "Dia do Trabalho",
+            p + timedelta(days=60): "Corpus Christi",
+            date(ano, 9, 7): "Independência",
+            date(ano, 10, 12): "Nossa Senhora Aparecida",
+            date(ano, 11, 2): "Finados",
+            date(ano, 11, 15): "Proclamação da República",
+            date(ano, 12, 25): "Natal",
+        }
+        if ano >= 2024:
+            f[date(ano, 11, 20)] = "Consciência Negra"
+        _feriados_cache[ano] = f
+    return _feriados_cache[ano]
+
+
+def dia_util(d: date) -> bool:
+    return d.weekday() < 5 and d not in feriados_br(d.year)
+
+
+def ultimo_dia_util(ate: date) -> date:
+    d = ate
+    while not dia_util(d):
+        d -= timedelta(days=1)
+    return d
+
+
+def agora_sp() -> datetime:
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Sao_Paulo")).replace(tzinfo=None)
+    except Exception:
+        return datetime.utcnow() - timedelta(hours=3)
+
+
+# ─────────────────────────────────────────────
+# PREÇO OFICIAL DOS TESOUROS (Tesouro Transparente, PU Base Manhã)
+#   Planilha pública com o histórico diário de todos os títulos do Tesouro Direto.
+#   Sai com um dia útil de atraso (o PU de hoje aparece amanhã).
+# ─────────────────────────────────────────────
+TD_CSV_URL = (
+    "https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/"
+    "resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv"
+)
+# ativo no banco -> (Tipo Titulo, vencimento) na planilha
+#   A "NTN-B 2029" do fundo é acompanhada pelo Tesouro IPCA+ 2029 (o Tesouro Direto não tem
+#   NTN-B 2029 com cupom). É a série que o banco seguia até out/25 e de novo desde 08/11/2026.
+TD_TITULOS = {
+    "LFT 2031":   ("Tesouro Selic", date(2031, 3, 1)),
+    "NTN-B 2029": ("Tesouro IPCA+", date(2029, 5, 15)),
+    "NTN-B 2035": ("Tesouro IPCA+ com Juros Semestrais", date(2035, 5, 15)),
+}
+_td_cache: dict = {"quando": None, "precos": None}
+
+
+def td_precos_oficiais(forcar: bool = False) -> dict:
+    """{ativo: {date: PU}} dos títulos de TD_TITULOS. Cache de 3 horas."""
+    agora = datetime.utcnow()
+    if (not forcar and _td_cache["precos"] is not None
+            and agora - _td_cache["quando"] < timedelta(hours=3)):
+        return _td_cache["precos"]
+    precos = {a: {} for a in TD_TITULOS}
+    try:
+        r = requests.get(TD_CSV_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+        r.raise_for_status()
+        texto = r.content.decode("utf-8", errors="replace")
+        alvo = {(tipo, venc.strftime("%d/%m/%Y")): ativo for ativo, (tipo, venc) in TD_TITULOS.items()}
+        for linha in texto.splitlines()[1:]:
+            c = linha.split(";")
+            if len(c) < 8:
+                continue
+            ativo = alvo.get((c[0], c[1]))
+            if not ativo:
+                continue
+            try:
+                d = datetime.strptime(c[2], "%d/%m/%Y").date()
+                if d < date(2025, 1, 1):
+                    continue
+                precos[ativo][d] = float(c[7].replace(".", "").replace(",", "."))
+            except ValueError:
+                continue
+        _td_cache.update(quando=agora, precos=precos)
+        logger.info("Tesouro Transparente: " + ", ".join(
+            f"{a} até {max(v) if v else '-'}" for a, v in precos.items()))
+    except Exception as e:
+        logger.warning(f"Tesouro Transparente indisponível: {e}")
+        if _td_cache["precos"] is not None:
+            return _td_cache["precos"]
+    return precos
+
+
+# ─────────────────────────────────────────────
+# SAÚDE DOS DADOS
+#   Confere a base depois do batimento. "pontos" = o que merece atenção a partir da âncora
+#   (18/11/2026); "historico" = o que já existe antes dela (não se recalcula, só fica registrado).
+# ─────────────────────────────────────────────
+SALTO_COTA = 0.02          # variação diária da cota acima de 2%
+DIF_TESOURO = 0.005        # PU do banco 0,5% longe do oficial
+PRECO_VELHO_DIAS = 5       # dias corridos sem preço novo
+_saude_cache: dict = {"quando": None, "resultado": None}
+
+
+def _pct(x: float, casas: int = 2) -> str:
+    return f"{x*100:+.{casas}f}%".replace(".", ",")
+
+
+_MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def _br(d) -> str:
+    return d.strftime("%d/%m/%Y") if d else "-"
+
+
+def _mes_br(ym: str) -> str:
+    return f"{_MESES[int(ym[5:7]) - 1]}/{ym[:4]}"
+
+
+def checar_saude() -> dict:
+    hoje_dt = agora_sp()
+    hoje = hoje_dt.date()
+    pontos, historico, checagens = [], [], []
+
+    def add(lista, tipo, msg, data_=None, ativo=None):
+        lista.append({"tipo": tipo, "msg": msg, "data": str(data_) if data_ else None, "ativo": ativo})
+
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute("SELECT data, cota, retorno_dia FROM cotas_diarias ORDER BY data")
+    cotas = [(r["data"], float(r["cota"]), float(r["retorno_dia"] or 0)) for r in cur.fetchall()]
+
+    # 1. Batimento em dia
+    ref = hoje if (dia_util(hoje) and hoje_dt.hour * 60 + hoje_dt.minute >= 18 * 60 + 15) else ultimo_dia_util(hoje - timedelta(days=1))
+    ultima = cotas[-1][0] if cotas else None
+    ok = ultima is not None and ultima >= ref
+    checagens.append({"nome": "Batimento em dia", "ok": ok,
+                      "detalhe": f"última cota em {_br(ultima)}" + ("" if ok else f" (esperada a de {_br(ref)})")})
+    if not ok:
+        add(pontos, "batimento", f"Falta a cota de {_br(ref)}: a última gravada é de {_br(ultima)}.", ref)
+
+    # 2. Saltos de cota, 3. retorno_dia coerente, 4. fim de semana / feriado
+    n_salto = n_cal = n_ret = 0
+    for i in range(1, len(cotas)):
+        d, c, rd = cotas[i]
+        r = c / cotas[i - 1][1] - 1
+        lista = pontos if d >= ANCORA_HISTORICO else historico
+        if abs(r) > SALTO_COTA:
+            n_salto += d >= ANCORA_HISTORICO
+            add(lista, "salto", f"Cota {_pct(r)} em um dia.", d)
+        if d.weekday() >= 5 or d in feriados_br(d.year):
+            n_cal += d >= ANCORA_HISTORICO
+            nome = "fim de semana" if d.weekday() >= 5 else feriados_br(d.year)[d]
+            add(lista, "calendario", f"Cota gravada em dia sem pregão ({nome}).", d)
+        if d >= ANCORA_HISTORICO and abs(rd - r) > 1e-6:
+            n_ret += 1
+            add(pontos, "retorno", f"retorno_dia ({_pct(rd, 4)}) não bate com a cota ({_pct(r, 4)}).", d)
+    checagens.append({"nome": "Cota sem saltos acima de 2%", "ok": n_salto == 0,
+                      "detalhe": f"{n_salto} desde a âncora"})
+    checagens.append({"nome": "Sem cota em fim de semana ou feriado", "ok": n_cal == 0,
+                      "detalhe": f"{n_cal} desde a âncora"})
+    checagens.append({"nome": "Retorno diário coerente com a cota", "ok": n_ret == 0,
+                      "detalhe": f"{n_ret} divergências desde a âncora"})
+
+    # Dias úteis sem cota desde a âncora
+    datas = {d for d, _, _ in cotas}
+    d, faltam = ANCORA_HISTORICO, []
+    while ultima and d < ultima:
+        if dia_util(d) and d not in datas:
+            faltam.append(d)
+        d += timedelta(days=1)
+    for d in faltam:
+        add(pontos, "lacuna", "Dia útil sem cota.", d)
+    checagens.append({"nome": "Nenhum dia útil sem cota", "ok": not faltam,
+                      "detalhe": f"{len(faltam)} desde a âncora"})
+
+    # 5. Preços dos ativos da carteira vigente
+    carteira = get_carteira_vigente(ultima or hoje)
+    velhos = []
+    for ativo in sorted(carteira):
+        cur.execute("SELECT data FROM precos_ativos WHERE ativo=%s ORDER BY data DESC LIMIT 1", (ativo,))
+        r = cur.fetchone()
+        if not r:
+            velhos.append(ativo)
+            add(pontos, "preco", "Ativo da carteira sem nenhum preço no banco.", None, ativo)
+        elif ultima and (ultima - r["data"]).days > PRECO_VELHO_DIAS:
+            velhos.append(ativo)
+            add(pontos, "preco", f"Último preço é de {_br(r['data'])}.", r["data"], ativo)
+    checagens.append({"nome": "Preços da carteira atualizados", "ok": not velhos,
+                      "detalhe": f"{len(carteira)} ativos" + (f", sem preço recente: {', '.join(velhos)}" if velhos else "")})
+
+    # 6. Tesouros contra o PU oficial (Tesouro Transparente)
+    oficiais = td_precos_oficiais()
+    difs, sem_oficial = [], 0
+    for ativo in TD_TITULOS:
+        if ativo not in carteira:
+            continue
+        of = oficiais.get(ativo) or {}
+        if not of:
+            sem_oficial += 1
+            continue
+        cur.execute("""SELECT data, preco FROM precos_ativos WHERE ativo=%s AND data >= %s
+                       ORDER BY data""", (ativo, ANCORA_HISTORICO))
+        pior = None
+        for r in cur.fetchall():
+            pu = of.get(r["data"])
+            if pu:
+                dif = float(r["preco"]) / pu - 1
+                if pior is None or abs(dif) > abs(pior[1]):
+                    pior = (r["data"], dif)
+        if pior and abs(pior[1]) > DIF_TESOURO:
+            difs.append(ativo)
+            add(pontos, "tesouro", f"PU do banco {_pct(pior[1])} longe do oficial do Tesouro "
+                                   f"(maior diferença desde a âncora).", pior[0], ativo)
+    ok = not difs and sem_oficial == 0
+    checagens.append({"nome": "Tesouros batem com o PU oficial", "ok": ok,
+                      "detalhe": ("planilha do Tesouro indisponível agora" if sem_oficial else
+                                  (f"divergem mais de 0,5%: {', '.join(difs)}" if difs else
+                                   "diferença abaixo de 0,5%"))})
+
+    # 7. CDI
+    cur.execute("SELECT mes FROM cdi_mensal")
+    meses = {str(r["mes"])[:7] for r in cur.fetchall()}
+    atual = f"{hoje.year:04d}-{hoje.month:02d}"
+    a, m = (hoje.year - 1, 12) if hoje.month == 1 else (hoje.year, hoje.month - 1)
+    anterior = f"{a:04d}-{m:02d}"
+    falta = [x for x in (anterior, atual) if x not in meses and not (x == atual and hoje.day <= 3)]
+    checagens.append({"nome": "CDI atualizado", "ok": not falta,
+                      "detalhe": "falta " + ", ".join(_mes_br(x) for x in falta) if falta else f"até {_mes_br(atual)}"})
+    for x in falta:
+        add(pontos, "cdi", f"CDI de {_mes_br(x)} não está no banco.", None)
+
+    cur.close()
+    conn.close()
+    return {
+        "atualizado": hoje_dt.strftime("%Y-%m-%d %H:%M"),
+        "status": "ok" if not pontos else "atencao",
+        "n_pontos": len(pontos),
+        "ancora": str(ANCORA_HISTORICO),
+        "checagens": checagens,
+        "pontos": pontos,
+        "historico": historico,
+    }
+
+
+def atualizar_saude():
+    try:
+        res = checar_saude()
+        _saude_cache.update(quando=datetime.utcnow(), resultado=res)
+        logger.info(f"Saúde dos dados: {res['status']} ({res['n_pontos']} pontos)")
+        return res
+    except Exception as e:
+        logger.error(f"Saúde dos dados falhou: {e}")
+        return None
+
+
+@app.get("/api/saude")
+def api_saude(forcar: bool = False):
+    """Saúde dos dados: checagens da base (cota, calendário, preços, Tesouros, CDI)."""
+    c = _saude_cache
+    if forcar or c["resultado"] is None or datetime.utcnow() - c["quando"] > timedelta(minutes=10):
+        if atualizar_saude() is None and c["resultado"] is None:
+            raise HTTPException(500, "não foi possível checar a base agora")
+    return c["resultado"]
+
+
+# ─────────────────────────────────────────────
+# CUPOM DAS NTN-B (juros semestrais: 6% a.a. sobre o VNA, pagos em 15/05 e 15/11)
+#   VNA = 1000 em 15/07/2000, corrigido todo dia 15 pelo IPCA do mês anterior (BCB, série 433).
+# ─────────────────────────────────────────────
+NTNB_COM_CUPOM = {"NTN-B 2035"}   # a "NTN-B 2029" segue o Tesouro IPCA+ 2029, que não paga cupom
+CUPOM_SEMESTRAL = 1.06 ** 0.5 - 1
+_ipca_cache: dict = {"quando": None, "serie": None}
+
+
+def _ipca_mensal() -> dict:
+    agora = datetime.utcnow()
+    if _ipca_cache["serie"] is not None and agora - _ipca_cache["quando"] < timedelta(hours=12):
+        return _ipca_cache["serie"]
+    dados = _bcb_serie(433, date(2000, 6, 1), date.today())
+    serie = {(int(x["data"][6:]), int(x["data"][3:5])): float(x["valor"]) for x in dados}
+    _ipca_cache.update(quando=agora, serie=serie)
+    return serie
+
+
+def vna_ntnb(dia15: date) -> Optional[float]:
+    """VNA da NTN-B no dia 15 de um mês (usa o IPCA do mês anterior)."""
+    try:
+        ipca = _ipca_mensal()
+        v, a, m = 1000.0, 2000, 7
+        while (a, m) < (dia15.year, dia15.month):
+            v *= 1 + ipca[(a, m)] / 100
+            a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+        return v
+    except Exception as e:
+        logger.error(f"VNA NTN-B {dia15}: {e}")
+        return None
+
+
+def cupom_ntnb(ativo: str, de: date, ate: date) -> float:
+    """Cupom (R$ por título) pago entre 'de' (exclusive) e 'ate' (inclusive). 0 se não houver."""
+    if ativo not in NTNB_COM_CUPOM or not de or not ate:
+        return 0.0
+    total = 0.0
+    for ano in range(de.year, ate.year + 1):
+        for mes in (5, 11):
+            d = date(ano, mes, 15)
+            if de < d <= ate:
+                vna = vna_ntnb(d)
+                if vna:
+                    total += vna * CUPOM_SEMESTRAL
+                    logger.info(f"{ativo}: cupom de {d} = R$ {vna * CUPOM_SEMESTRAL:.4f} somado ao retorno")
+    return total
+
+
+# ─────────────────────────────────────────────
+# CONCILIAÇÃO DOS TESOUROS
+#   O batimento das 18h usa um PU provisório (Selic), porque o oficial só sai no dia seguinte.
+#   De manhã, troca os PUs pelos oficiais (só da âncora para frente) e corrige a última cota,
+#   ajustando apenas a parte do retorno que vem dos Tesouros (ajustes manuais são preservados).
+# ─────────────────────────────────────────────
+def conciliar_tesouro() -> dict:
+    oficiais = td_precos_oficiais(forcar=True)
+    if not any(oficiais.values()):
+        return {"ok": False, "msg": "planilha do Tesouro indisponível"}
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute("SELECT data, cota, retorno_dia FROM cotas_diarias ORDER BY data DESC LIMIT 2")
+    ult = cur.fetchall()
+    if len(ult) < 2:
+        cur.close(); conn.close()
+        return {"ok": False, "msg": "sem cotas"}
+    d, cota_d, ret_d = ult[0]["data"], float(ult[0]["cota"]), float(ult[0]["retorno_dia"] or 0)
+    carteira = get_carteira_vigente(d)
+
+    def precos_de(ativo):
+        cur.execute("""SELECT data, preco, fonte FROM precos_ativos
+                       WHERE ativo=%s AND data <= %s ORDER BY data DESC LIMIT 2""", (ativo, d))
+        return cur.fetchall()
+
+    def ret_tesouro(rows):
+        if len(rows) < 2 or rows[0]["data"] != d:
+            return None
+        ph, pa = rows[0], rows[1]
+        return (float(ph["preco"]) + cupom_ntnb(ativo, pa["data"], ph["data"])) / float(pa["preco"]) - 1
+
+    antes, linhas_antes = {}, {}
+    for ativo in TD_TITULOS:
+        if ativo in carteira:
+            linhas_antes[ativo] = precos_de(ativo)
+            antes[ativo] = ret_tesouro(linhas_antes[ativo])
+
+    trocados = []
+    for ativo, serie in oficiais.items():
+        for dia, pu in sorted(serie.items()):
+            if dia < ANCORA_HISTORICO or dia > d:
+                continue
+            cur.execute("SELECT preco, fonte FROM precos_ativos WHERE ativo=%s AND data=%s", (ativo, dia))
+            r = cur.fetchone()
+            if r and r["fonte"] == "tesouro_oficial" and abs(float(r["preco"]) - pu) < 0.005:
+                continue
+            cur.execute("""
+                INSERT INTO precos_ativos (data, ativo, preco, fonte) VALUES (%s, %s, %s, 'tesouro_oficial')
+                ON CONFLICT (data, ativo) DO UPDATE SET preco = EXCLUDED.preco, fonte = EXCLUDED.fonte
+            """, (dia, ativo, pu))
+            trocados.append((ativo, str(dia), round(float(r["preco"]), 6) if r else None, pu))
+
+    # Se o PU da última cota ainda é provisório, ele acompanha a troca do PU anterior
+    # (mantém o retorno pela Selic; a diferença acumulada no passado não cai num dia só).
+    for ativo, rows in linhas_antes.items():
+        novo = precos_de(ativo)
+        if (len(rows) == 2 and len(novo) == 2 and novo[0]["data"] == d
+                and novo[0]["fonte"] != "tesouro_oficial" and rows[1]["data"] == novo[1]["data"]):
+            fator = float(novo[1]["preco"]) / float(rows[1]["preco"])
+            if abs(fator - 1) > 1e-9:
+                pu = round(float(novo[0]["preco"]) * fator, 6)
+                cur.execute("UPDATE precos_ativos SET preco=%s WHERE ativo=%s AND data=%s", (pu, ativo, d))
+                trocados.append((ativo, str(d), round(float(novo[0]["preco"]), 6), f"{pu} (provisório rebaseado)"))
+
+    delta = 0.0
+    for ativo, r_antes in antes.items():
+        r_depois = ret_tesouro(precos_de(ativo))
+        if r_antes is not None and r_depois is not None:
+            delta += carteira[ativo] * (r_depois - r_antes)
+
+    resultado = {"ok": True, "data_cota": str(d), "precos_trocados": len(trocados), "detalhe": trocados[-60:]}
+    if abs(delta) > 1e-10:
+        novo_ret = ret_d + delta
+        nova_cota = round(cota_d * (1 + novo_ret) / (1 + ret_d), 10)
+        cur.execute("UPDATE cotas_diarias SET cota=%s, retorno_dia=%s, pl=%s WHERE data=%s",
+                    (nova_cota, novo_ret, round(nova_cota * 10_000_000, 2), d))
+        resultado.update(cota_antes=cota_d, cota_depois=nova_cota, ajuste_retorno=delta)
+        logger.info(f"Conciliação Tesouro {d}: cota {cota_d} -> {nova_cota} (retorno {delta*100:+.4f} p.p.)")
+    conn.commit()
+    cur.close()
+    conn.close()
+    return resultado
+
+
+@app.post("/api/tesouro/conciliar")
+def api_conciliar_tesouro():
+    """Troca os PUs provisórios dos Tesouros pelos oficiais e corrige a última cota."""
+    try:
+        return conciliar_tesouro()
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+
 @app.on_event("startup")
 def startup():
     if DATABASE_URL:
@@ -1361,6 +1816,9 @@ def startup():
         scheduler = BackgroundScheduler(timezone="America/Sao_Paulo")
         scheduler.add_job(run_batimento, "cron", hour=18, minute=0)
         scheduler.add_job(atualizar_cdi, "cron", hour=18, minute=30)
+        scheduler.add_job(atualizar_saude, "cron", hour=18, minute=45)  # depois do batimento e do CDI
+        scheduler.add_job(conciliar_tesouro, "cron", hour=10, minute=0)   # PU oficial de ontem
+        scheduler.add_job(conciliar_tesouro, "cron", hour=17, minute=40)  # de novo, antes do batimento
         import threading
         threading.Thread(target=atualizar_cdi, daemon=True).start()  # uma vez ao subir
         scheduler.start()

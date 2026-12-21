@@ -1354,6 +1354,290 @@ def batimento_historico(payload: dict):
     except Exception as e:
         raise HTTPException(500, str(e))
 
+# ─────────────────────────────────────────────
+# CALENDÁRIO (feriados nacionais, padrão ANBIMA)
+# ─────────────────────────────────────────────
+ANCORA_HISTORICO = date(2026, 11, 18)   # antes disso o histórico não é recalculado (CLAUDE.md, regra 4)
+
+
+def _pascoa(ano: int) -> date:
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31
+    dia = (h + l - 7 * m + 114) % 31 + 1
+    return date(ano, mes, dia)
+
+
+_feriados_cache: dict = {}
+
+
+def feriados_br(ano: int) -> dict:
+    """Feriados nacionais (calendário ANBIMA): {data: nome}."""
+    if ano not in _feriados_cache:
+        p = _pascoa(ano)
+        f = {
+            date(ano, 1, 1): "Confraternização Universal",
+            p - timedelta(days=48): "Carnaval",
+            p - timedelta(days=47): "Carnaval",
+            p - timedelta(days=2): "Sexta-feira Santa",
+            date(ano, 4, 21): "Tiradentes",
+            date(ano, 5, 1): "Dia do Trabalho",
+            p + timedelta(days=60): "Corpus Christi",
+            date(ano, 9, 7): "Independência",
+            date(ano, 10, 12): "Nossa Senhora Aparecida",
+            date(ano, 11, 2): "Finados",
+            date(ano, 11, 15): "Proclamação da República",
+            date(ano, 12, 25): "Natal",
+        }
+        if ano >= 2024:
+            f[date(ano, 11, 20)] = "Consciência Negra"
+        _feriados_cache[ano] = f
+    return _feriados_cache[ano]
+
+
+def dia_util(d: date) -> bool:
+    return d.weekday() < 5 and d not in feriados_br(d.year)
+
+
+def ultimo_dia_util(ate: date) -> date:
+    d = ate
+    while not dia_util(d):
+        d -= timedelta(days=1)
+    return d
+
+
+def agora_sp() -> datetime:
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Sao_Paulo")).replace(tzinfo=None)
+    except Exception:
+        return datetime.utcnow() - timedelta(hours=3)
+
+
+# ─────────────────────────────────────────────
+# PREÇO OFICIAL DOS TESOUROS (Tesouro Transparente, PU Base Manhã)
+#   Planilha pública com o histórico diário de todos os títulos do Tesouro Direto.
+#   Sai com um dia útil de atraso (o PU de hoje aparece amanhã).
+# ─────────────────────────────────────────────
+TD_CSV_URL = (
+    "https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/"
+    "resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv"
+)
+# ativo no banco -> (Tipo Titulo, vencimento) na planilha
+#   A "NTN-B 2029" do fundo é acompanhada pelo Tesouro IPCA+ 2029 (o Tesouro Direto não tem
+#   NTN-B 2029 com cupom). É a série que o banco seguia até out/25 e de novo desde 08/11/2026.
+TD_TITULOS = {
+    "LFT 2031":   ("Tesouro Selic", date(2031, 3, 1)),
+    "NTN-B 2029": ("Tesouro IPCA+", date(2029, 5, 15)),
+    "NTN-B 2035": ("Tesouro IPCA+ com Juros Semestrais", date(2035, 5, 15)),
+}
+_td_cache: dict = {"quando": None, "precos": None}
+
+
+def td_precos_oficiais(forcar: bool = False) -> dict:
+    """{ativo: {date: PU}} dos títulos de TD_TITULOS. Cache de 3 horas."""
+    agora = datetime.utcnow()
+    if (not forcar and _td_cache["precos"] is not None
+            and agora - _td_cache["quando"] < timedelta(hours=3)):
+        return _td_cache["precos"]
+    precos = {a: {} for a in TD_TITULOS}
+    try:
+        r = requests.get(TD_CSV_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+        r.raise_for_status()
+        texto = r.content.decode("utf-8", errors="replace")
+        alvo = {(tipo, venc.strftime("%d/%m/%Y")): ativo for ativo, (tipo, venc) in TD_TITULOS.items()}
+        for linha in texto.splitlines()[1:]:
+            c = linha.split(";")
+            if len(c) < 8:
+                continue
+            ativo = alvo.get((c[0], c[1]))
+            if not ativo:
+                continue
+            try:
+                d = datetime.strptime(c[2], "%d/%m/%Y").date()
+                if d < date(2025, 1, 1):
+                    continue
+                precos[ativo][d] = float(c[7].replace(".", "").replace(",", "."))
+            except ValueError:
+                continue
+        _td_cache.update(quando=agora, precos=precos)
+        logger.info("Tesouro Transparente: " + ", ".join(
+            f"{a} até {max(v) if v else '-'}" for a, v in precos.items()))
+    except Exception as e:
+        logger.warning(f"Tesouro Transparente indisponível: {e}")
+        if _td_cache["precos"] is not None:
+            return _td_cache["precos"]
+    return precos
+
+
+# ─────────────────────────────────────────────
+# SAÚDE DOS DADOS
+#   Confere a base depois do batimento. "pontos" = o que merece atenção a partir da âncora
+#   (18/11/2026); "historico" = o que já existe antes dela (não se recalcula, só fica registrado).
+# ─────────────────────────────────────────────
+SALTO_COTA = 0.02          # variação diária da cota acima de 2%
+DIF_TESOURO = 0.005        # PU do banco 0,5% longe do oficial
+PRECO_VELHO_DIAS = 5       # dias corridos sem preço novo
+_saude_cache: dict = {"quando": None, "resultado": None}
+
+
+def _pct(x: float, casas: int = 2) -> str:
+    return f"{x*100:+.{casas}f}%".replace(".", ",")
+
+
+def checar_saude() -> dict:
+    hoje_dt = agora_sp()
+    hoje = hoje_dt.date()
+    pontos, historico, checagens = [], [], []
+
+    def add(lista, tipo, msg, data_=None, ativo=None):
+        lista.append({"tipo": tipo, "msg": msg, "data": str(data_) if data_ else None, "ativo": ativo})
+
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute("SELECT data, cota, retorno_dia FROM cotas_diarias ORDER BY data")
+    cotas = [(r["data"], float(r["cota"]), float(r["retorno_dia"] or 0)) for r in cur.fetchall()]
+
+    # 1. Batimento em dia
+    ref = hoje if (dia_util(hoje) and hoje_dt.hour * 60 + hoje_dt.minute >= 18 * 60 + 15) else ultimo_dia_util(hoje - timedelta(days=1))
+    ultima = cotas[-1][0] if cotas else None
+    ok = ultima is not None and ultima >= ref
+    checagens.append({"nome": "Batimento em dia", "ok": ok,
+                      "detalhe": f"última cota em {ultima}" + ("" if ok else f" (esperado {ref})")})
+    if not ok:
+        add(pontos, "batimento", f"Falta a cota de {ref}: a última gravada é de {ultima}.", ref)
+
+    # 2. Saltos de cota, 3. retorno_dia coerente, 4. fim de semana / feriado
+    n_salto = n_cal = n_ret = 0
+    for i in range(1, len(cotas)):
+        d, c, rd = cotas[i]
+        r = c / cotas[i - 1][1] - 1
+        lista = pontos if d >= ANCORA_HISTORICO else historico
+        if abs(r) > SALTO_COTA:
+            n_salto += d >= ANCORA_HISTORICO
+            add(lista, "salto", f"Cota {_pct(r)} em um dia.", d)
+        if d.weekday() >= 5 or d in feriados_br(d.year):
+            n_cal += d >= ANCORA_HISTORICO
+            nome = "fim de semana" if d.weekday() >= 5 else feriados_br(d.year)[d]
+            add(lista, "calendario", f"Cota gravada em dia sem pregão ({nome}).", d)
+        if d >= ANCORA_HISTORICO and abs(rd - r) > 1e-6:
+            n_ret += 1
+            add(pontos, "retorno", f"retorno_dia ({_pct(rd, 4)}) não bate com a cota ({_pct(r, 4)}).", d)
+    checagens.append({"nome": "Cota sem saltos acima de 2%", "ok": n_salto == 0,
+                      "detalhe": f"{n_salto} desde a âncora"})
+    checagens.append({"nome": "Sem cota em fim de semana ou feriado", "ok": n_cal == 0,
+                      "detalhe": f"{n_cal} desde a âncora"})
+    checagens.append({"nome": "Retorno diário coerente com a cota", "ok": n_ret == 0,
+                      "detalhe": f"{n_ret} divergências desde a âncora"})
+
+    # Dias úteis sem cota desde a âncora
+    datas = {d for d, _, _ in cotas}
+    d, faltam = ANCORA_HISTORICO, []
+    while ultima and d < ultima:
+        if dia_util(d) and d not in datas:
+            faltam.append(d)
+        d += timedelta(days=1)
+    for d in faltam:
+        add(pontos, "lacuna", "Dia útil sem cota.", d)
+    checagens.append({"nome": "Nenhum dia útil sem cota", "ok": not faltam,
+                      "detalhe": f"{len(faltam)} desde a âncora"})
+
+    # 5. Preços dos ativos da carteira vigente
+    carteira = get_carteira_vigente(ultima or hoje)
+    velhos = []
+    for ativo in sorted(carteira):
+        cur.execute("SELECT data FROM precos_ativos WHERE ativo=%s ORDER BY data DESC LIMIT 1", (ativo,))
+        r = cur.fetchone()
+        if not r:
+            velhos.append(ativo)
+            add(pontos, "preco", "Ativo da carteira sem nenhum preço no banco.", None, ativo)
+        elif ultima and (ultima - r["data"]).days > PRECO_VELHO_DIAS:
+            velhos.append(ativo)
+            add(pontos, "preco", f"Último preço é de {r['data']}.", r["data"], ativo)
+    checagens.append({"nome": "Preços da carteira atualizados", "ok": not velhos,
+                      "detalhe": f"{len(carteira)} ativos" + (f", sem preço recente: {', '.join(velhos)}" if velhos else "")})
+
+    # 6. Tesouros contra o PU oficial (Tesouro Transparente)
+    oficiais = td_precos_oficiais()
+    difs, sem_oficial = [], 0
+    for ativo in TD_TITULOS:
+        if ativo not in carteira:
+            continue
+        of = oficiais.get(ativo) or {}
+        if not of:
+            sem_oficial += 1
+            continue
+        cur.execute("""SELECT data, preco FROM precos_ativos WHERE ativo=%s AND data >= %s
+                       ORDER BY data""", (ativo, ANCORA_HISTORICO))
+        pior = None
+        for r in cur.fetchall():
+            pu = of.get(r["data"])
+            if pu:
+                dif = float(r["preco"]) / pu - 1
+                if pior is None or abs(dif) > abs(pior[1]):
+                    pior = (r["data"], dif)
+        if pior and abs(pior[1]) > DIF_TESOURO:
+            difs.append(ativo)
+            add(pontos, "tesouro", f"PU do banco {_pct(pior[1])} longe do oficial do Tesouro "
+                                   f"(maior diferença desde a âncora).", pior[0], ativo)
+    ok = not difs and sem_oficial == 0
+    checagens.append({"nome": "Tesouros batem com o PU oficial", "ok": ok,
+                      "detalhe": ("planilha do Tesouro indisponível agora" if sem_oficial else
+                                  (f"divergem mais de 0,5%: {', '.join(difs)}" if difs else
+                                   "diferença abaixo de 0,5%"))})
+
+    # 7. CDI
+    cur.execute("SELECT mes FROM cdi_mensal")
+    meses = {str(r["mes"])[:7] for r in cur.fetchall()}
+    atual = f"{hoje.year:04d}-{hoje.month:02d}"
+    a, m = (hoje.year - 1, 12) if hoje.month == 1 else (hoje.year, hoje.month - 1)
+    anterior = f"{a:04d}-{m:02d}"
+    falta = [x for x in (anterior, atual) if x not in meses and not (x == atual and hoje.day <= 3)]
+    checagens.append({"nome": "CDI atualizado", "ok": not falta,
+                      "detalhe": "falta " + ", ".join(falta) if falta else f"até {atual}"})
+    for x in falta:
+        add(pontos, "cdi", f"CDI de {x} não está no banco.", None)
+
+    cur.close()
+    conn.close()
+    return {
+        "atualizado": hoje_dt.strftime("%Y-%m-%d %H:%M"),
+        "status": "ok" if not pontos else "atencao",
+        "n_pontos": len(pontos),
+        "ancora": str(ANCORA_HISTORICO),
+        "checagens": checagens,
+        "pontos": pontos,
+        "historico": historico,
+    }
+
+
+def atualizar_saude():
+    try:
+        res = checar_saude()
+        _saude_cache.update(quando=datetime.utcnow(), resultado=res)
+        logger.info(f"Saúde dos dados: {res['status']} ({res['n_pontos']} pontos)")
+        return res
+    except Exception as e:
+        logger.error(f"Saúde dos dados falhou: {e}")
+        return None
+
+
+@app.get("/api/saude")
+def api_saude(forcar: bool = False):
+    """Saúde dos dados: checagens da base (cota, calendário, preços, Tesouros, CDI)."""
+    c = _saude_cache
+    if forcar or c["resultado"] is None or datetime.utcnow() - c["quando"] > timedelta(minutes=10):
+        if atualizar_saude() is None and c["resultado"] is None:
+            raise HTTPException(500, "não foi possível checar a base agora")
+    return c["resultado"]
+
+
 @app.on_event("startup")
 def startup():
     if DATABASE_URL:
@@ -1361,6 +1645,7 @@ def startup():
         scheduler = BackgroundScheduler(timezone="America/Sao_Paulo")
         scheduler.add_job(run_batimento, "cron", hour=18, minute=0)
         scheduler.add_job(atualizar_cdi, "cron", hour=18, minute=30)
+        scheduler.add_job(atualizar_saude, "cron", hour=18, minute=45)  # depois do batimento e do CDI
         import threading
         threading.Thread(target=atualizar_cdi, daemon=True).start()  # uma vez ao subir
         scheduler.start()

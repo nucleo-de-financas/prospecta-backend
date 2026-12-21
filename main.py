@@ -1491,6 +1491,17 @@ def _pct(x: float, casas: int = 2) -> str:
     return f"{x*100:+.{casas}f}%".replace(".", ",")
 
 
+_MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def _br(d) -> str:
+    return d.strftime("%d/%m/%Y") if d else "-"
+
+
+def _mes_br(ym: str) -> str:
+    return f"{_MESES[int(ym[5:7]) - 1]}/{ym[:4]}"
+
+
 def checar_saude() -> dict:
     hoje_dt = agora_sp()
     hoje = hoje_dt.date()
@@ -1509,9 +1520,9 @@ def checar_saude() -> dict:
     ultima = cotas[-1][0] if cotas else None
     ok = ultima is not None and ultima >= ref
     checagens.append({"nome": "Batimento em dia", "ok": ok,
-                      "detalhe": f"última cota em {ultima}" + ("" if ok else f" (esperado {ref})")})
+                      "detalhe": f"última cota em {_br(ultima)}" + ("" if ok else f" (esperada a de {_br(ref)})")})
     if not ok:
-        add(pontos, "batimento", f"Falta a cota de {ref}: a última gravada é de {ultima}.", ref)
+        add(pontos, "batimento", f"Falta a cota de {_br(ref)}: a última gravada é de {_br(ultima)}.", ref)
 
     # 2. Saltos de cota, 3. retorno_dia coerente, 4. fim de semana / feriado
     n_salto = n_cal = n_ret = 0
@@ -1559,7 +1570,7 @@ def checar_saude() -> dict:
             add(pontos, "preco", "Ativo da carteira sem nenhum preço no banco.", None, ativo)
         elif ultima and (ultima - r["data"]).days > PRECO_VELHO_DIAS:
             velhos.append(ativo)
-            add(pontos, "preco", f"Último preço é de {r['data']}.", r["data"], ativo)
+            add(pontos, "preco", f"Último preço é de {_br(r['data'])}.", r["data"], ativo)
     checagens.append({"nome": "Preços da carteira atualizados", "ok": not velhos,
                       "detalhe": f"{len(carteira)} ativos" + (f", sem preço recente: {', '.join(velhos)}" if velhos else "")})
 
@@ -1600,9 +1611,9 @@ def checar_saude() -> dict:
     anterior = f"{a:04d}-{m:02d}"
     falta = [x for x in (anterior, atual) if x not in meses and not (x == atual and hoje.day <= 3)]
     checagens.append({"nome": "CDI atualizado", "ok": not falta,
-                      "detalhe": "falta " + ", ".join(falta) if falta else f"até {atual}"})
+                      "detalhe": "falta " + ", ".join(_mes_br(x) for x in falta) if falta else f"até {_mes_br(atual)}"})
     for x in falta:
-        add(pontos, "cdi", f"CDI de {x} não está no banco.", None)
+        add(pontos, "cdi", f"CDI de {_mes_br(x)} não está no banco.", None)
 
     cur.close()
     conn.close()

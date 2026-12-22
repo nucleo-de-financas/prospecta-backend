@@ -25,7 +25,7 @@ Gestor a partir de dez/2026: Bruno Clini. Escreva sempre em português.
 2. Ativo novo: ticker em `YAHOO_TICKERS` (`.SA` para B3); se o preço estiver em dólar, também em `ATIVOS_USD`; `cls` do Hub precisa ser uma destas classes: `RF Brasil`, `RF Global`, `Ações BR`, `Ações Globais`, `Commodities` ou `Cripto`.
 3. Cada ativo tem uma série de preço numa moeda só: IVV é o ETF americano em US$, nunca o IVVB11. BOVA11 é o preço do ETF em R$, nunca os pontos do Ibovespa.
 4. Nunca recalcular o histórico. `batimento-historico` apaga ajustes manuais. Âncora mínima: 2026-11-18. Para P&L de derivativo, use `scripts/lancar_pl_derivativo.py` (reescala os dias seguintes).
-5. Derivativos não entram na cota sozinhos: o P&L é lançado no encerramento (se cair em feriado, no dia útil anterior).
+5. Derivativos de câmbio (lista `DERIVATIVOS_FX` do `main.py`) entram na cota todo dia, pelo batimento: no encerramento, só preencha `saida` e `preco_saida` (não lance P&L, ele já está na cota). Os outros derivativos (juros, SONIA, IRS, opções) não entram sozinhos: o P&L é lançado no encerramento (se cair em feriado, no dia útil anterior).
 6. Diagnosticar antes de corrigir; menor correção possível, do dia do problema para frente.
 7. Antes de publicar: `python -m py_compile main.py`, conferir as somas dos pesos e rodar `node --check` no JS do Hub. Nada de lixo depois do `</html>`.
 8. Mostrar ao gestor o que muda antes de publicar alterações que afetem a cota ou o histórico.

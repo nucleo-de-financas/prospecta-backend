@@ -49,7 +49,13 @@ O batimento das 18h roda sozinho. O gestor só confere:
 
 ## 3. Derivativos
 
-Os derivativos **não andam com a cota** no dia a dia. Eles ficam no Hub (card, tabela e `DERIV_TESE`) e no dicionário `FUTUROS` do `main.py` (meramente informativo). O resultado só entra na cota quando é lançado.
+**Câmbio (desde dez/2026): marcado a mercado todo dia.** As posições de câmbio ficam em `DERIVATIVOS_FX` no `main.py`, e o batimento soma o resultado delas ao retorno do dia:
+`P&L do dia = ± unidades × (câmbio hoje − câmbio ontem) × conversão para R$ + carrego`, com `unidades` = nocional em moeda estrangeira, fixo desde a entrada (% do PL na entrada ÷ preço de entrada), e carrego = juro da moeda comprada − juro da moeda vendida por dia útil (CDI do BCB; T-bill 3m `^IRX` para o dólar; taxas fixas para euro, peso mexicano e dólar canadense). Não ocupam peso na carteira (os pesos continuam somando 1.0).
+- **Abertura de câmbio:** nova entrada em `DERIVATIVOS_FX` (nome, par, conv, sinal, unidades, entrada, preço de entrada, juros). Se o par não estiver no banco, adicionar o ticker em `YAHOO_TICKERS` (ex.: `EURBRL=X`). Aumento de posição = nova entrada com a data e o preço do aumento.
+- **Encerramento de câmbio:** preencher `saida` e `preco_saida` (o dia da saída usa o preço de saída). **Não lançar P&L**: ele já entrou aos poucos. Realização parcial: fechar a entrada e abrir outra com as unidades que sobraram.
+- `GET /api/derivativos-cambio` mostra o resultado acumulado de cada posição.
+
+**Outros derivativos (juros, SONIA, IRS, opções)** continuam **fora da cota** no dia a dia. Eles ficam no Hub (card, tabela e `DERIV_TESE`) e no dicionário `FUTUROS` do `main.py` (meramente informativo). O resultado só entra na cota quando é lançado.
 
 **Abertura:** atualizar o Hub (card no Dashboard, tabela da aba Carteira e `DERIV_TESE`) com entrada, estrutura, nocional, alvo, stop e o impacto estimado em % do PL. Opcionalmente, registrar em `FUTUROS`.
 

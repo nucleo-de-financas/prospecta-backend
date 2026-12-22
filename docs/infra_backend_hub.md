@@ -56,6 +56,7 @@ Pontos importantes:
 | `fetch_anbima_pu` / `fetch_tesouro` | ~linha 520 | Apesar do nome, **não usa a ANBIMA**. Usa o PU oficial do dia (Tesouro Transparente, `td_precos_oficiais`, mapa `TD_TITULOS`) quando já saiu; senão, PU provisório = PU anterior × (1 + Selic over do dia, BCB série 11). Fonte gravada: `tesouro_oficial` ou `tesouro` (provisório). Título público novo precisa entrar em `TD_TITULOS`, na lista do `fetch_anbima_pu` e no set `TESOUROS` de `run_batimento`. PU menor que 1000 ou igual ao anterior é rejeitado. |
 | `conciliar_tesouro` | antes do `startup` | Roda às 10h e às 17h40 (e em `POST /api/tesouro/conciliar`). Troca os PUs provisórios pelos oficiais (só da âncora 18/11/2026 para frente) e corrige **apenas a última cota**, ajustando só a parte do retorno que vem dos Tesouros (ajustes manuais são preservados). |
 | `cupom_ntnb` / `vna_ntnb` | antes do `startup` | Cupom semestral das NTN-B com juros (`NTNB_COM_CUPOM`, hoje só a 2035): VNA (IPCA, BCB série 433) × (1,06^0,5 − 1), somado ao retorno no dia em que o PU cai. |
+| `DERIVATIVOS_FX` / `retorno_cambio` | antes do `startup` | Derivativos de câmbio marcados a mercado: o batimento soma `retorno_cambio` ao retorno dos ativos (variação do câmbio × unidades + carrego). Preços: `USDBRL`, `EURBRL`, `MXNCAD`, `CADBRL` e `IRX` (Yahoo). `GET /api/derivativos-cambio` dá o acumulado por posição. |
 | `checar_saude` / `GET /api/saude` | antes do `startup` | Saúde dos dados (roda às 18h45). Feriados em `feriados_br` (calendário ANBIMA). |
 | `run_batimento(data)` | ~linha 525 | O batimento diário. Grava os preços do dia e calcula `nova_cota = cota_anterior × (1 + Σ peso × retorno)`. Pula fim de semana e feriado nacional (`feriados_br`). |
 | `startup` | ~linha 1290 | APScheduler: `run_batimento` todo dia às 18h (America/Sao_Paulo). |
@@ -92,7 +93,7 @@ Pontos importantes:
 Consequências práticas:
 - Os novos pesos valem **para o dia inteiro** da data do rebalance, ou seja, para o retorno de fechamento a fechamento daquele dia.
 - Se a soma dos pesos não for 1, o fundo fica alavancado (soma maior que 1) ou com caixa sem rendimento (soma menor que 1). O erro se acumula todo dia.
-- **Derivativos não aparecem na cota** até o P&L ser lançado à mão.
+- **Derivativos de câmbio** entram na cota todo dia (`DERIVATIVOS_FX`). **Os outros derivativos não aparecem na cota** até o P&L ser lançado à mão.
 
 ---
 

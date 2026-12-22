@@ -18,6 +18,7 @@ O Claude **não acessa o Railway**: o proxy do sandbox bloqueia o host. Por isso
 | `conferir_serie_ativo.py` | Compara a série de um ativo no banco com o Yahoo e, se você confirmar, regrava os dias divergentes. Não mexe em cota. |
 | `recalcular_retorno_dia.py` | Regrava `retorno_dia = cota/cota_anterior − 1` onde estiver vazio ou inconsistente. Não muda nenhuma cota. |
 | `corrigir_cotas_intramensal.py` | **Já rodado em 18/12/2026; não rodar de novo.** Registro da correção das cotas de dentro do mês de abr/25–mai/26 (ver `problemas_frequentes.md`, item 3). |
+| `corrigir_cotas_tesouros.py` | **Já rodado em 22/12/2026; não rodar de novo** (aplicaria o ajuste duas vezes). Registro da correção das cotas de 19/11 a 21/12/2026 com o PU oficial dos Tesouros. Ajustes por dia em `backups/ajuste_tesouros_2026-11-19_a_2026-12-18.json`. |
 | `gerar_arrays_hub.py` | Gera `MONTHLY_FUND`, `MONTHLY_CDI`, `MONTHLY_LABELS`, `MESES_DISPONIVEIS` e `MESES_LABELS` para colar no Hub no fechamento do mês. Também avisa sobre CDI faltando. |
 
 ### Qual usar

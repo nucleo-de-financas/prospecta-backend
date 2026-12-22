@@ -10,7 +10,7 @@ derivativos de câmbio (USD/BRL, EUR/BRL, MXN/CAD), que antes só entrava no enc
 Entrada: backups/ajuste_cambio_2026-11-18_a_2026-12-21.json
 Backup antes da correção: backups/cotas_<data>_antes_correcao_cambio.json (gerado aqui)
 
-JÁ FOI RODADO depois de gravado. Não rode de novo: aplicaria o ajuste duas vezes.
+JÁ FOI RODADO em 22/12/2026. Não rode de novo: aplicaria o ajuste duas vezes.
 """
 import json, sys
 from datetime import date

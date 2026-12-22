@@ -48,7 +48,10 @@ Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Cl
 
 ---
 
-## Derivativos abertos (exibidos no Hub; o P&L entra na cota só no encerramento)
+## Derivativos abertos
+
+Os de câmbio (EUR/BRL, MXN/CAD e USD/BRL) entram na cota todo dia desde dez/2026 (`DERIVATIVOS_FX`; o resultado acumulado até 18/11/2026 foi somado na cota de 18/11). Os demais: P&L só no encerramento.
+
 
 | Posição | Entrada | Estrutura | Plano |
 |---|---|---|---|

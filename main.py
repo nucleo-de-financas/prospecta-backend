@@ -57,6 +57,10 @@ YAHOO_TICKERS = {
     "BTC-USD":"Bitcoin",
     "BRL=X":  "USDBRL",
     "EURUSD=X":"EURUSD",
+    "EURBRL=X":"EURBRL",   # derivativos de câmbio (DERIVATIVOS_FX)
+    "MXNCAD=X":"MXNCAD",
+    "CADBRL=X":"CADBRL",
+    "^IRX":   "IRX",       # T-bill 3m (% a.a.), carrego do USD/BRL
     "BOVA11.SA":"BOVA11",
     "UTLL11.SA":"UTLL11",
     "RAIL3.SA": "RAIL3",
@@ -689,11 +693,12 @@ def run_batimento(data: date = None):
 
     # Calcula retorno do dia
     cur.execute("""
-        SELECT cota FROM cotas_diarias
+        SELECT data, cota FROM cotas_diarias
         WHERE data < %s ORDER BY data DESC LIMIT 1
     """, (data,))
     row_ant = cur.fetchone()
     cota_anterior = float(row_ant["cota"]) if row_ant else 1.0
+    data_anterior = row_ant["data"] if row_ant else None
 
     ativos_usd = ATIVOS_USD
 
@@ -735,6 +740,13 @@ def run_batimento(data: date = None):
             # NTN-B com cupom: o PU cai no dia do cupom, mas o cupom é dinheiro do fundo
             ret = (ph_v + cupom_ntnb(ativo, pa["data"], ph["data"])) / pa_v - 1
         retorno_total += peso * ret
+
+    # Derivativos de câmbio (marcados a mercado todo dia, fora dos pesos)
+    ret_fx, det_fx = retorno_cambio(cur, data, data_anterior, cota_anterior)
+    if det_fx:
+        logger.info(f"Câmbio {data}: {ret_fx*100:+.4f}% do PL " +
+                    ", ".join(f"{k} R$ {v:,.0f}" for k, v in det_fx.items()))
+    retorno_total += ret_fx
 
     nova_cota = round(cota_anterior * (1 + retorno_total), 10)
     pl_novo = round(nova_cota * 10_000_000, 2)
@@ -1592,6 +1604,19 @@ def checar_saude() -> dict:
     checagens.append({"nome": "Preços da carteira atualizados", "ok": not velhos,
                       "detalhe": f"{len(carteira)} ativos" + (f", sem preço recente: {', '.join(velhos)}" if velhos else "")})
 
+    # 5b. Câmbio dos derivativos marcados a mercado
+    fx_velhos = []
+    for par in sorted({x for p in DERIVATIVOS_FX if not p.get("saida") for x in (p["par"], p["conv"]) if x}):
+        cur.execute("SELECT data FROM precos_ativos WHERE ativo=%s ORDER BY data DESC LIMIT 1", (par,))
+        r = cur.fetchone()
+        if not r or (ultima and (ultima - r["data"]).days > PRECO_VELHO_DIAS):
+            fx_velhos.append(par)
+            add(pontos, "cambio", "Câmbio de derivativo sem preço recente" + (f" (último em {_br(r['data'])})." if r else "."),
+                r["data"] if r else None, par)
+    checagens.append({"nome": "Câmbio dos derivativos atualizado", "ok": not fx_velhos,
+                      "detalhe": (f"sem preço recente: {', '.join(fx_velhos)}" if fx_velhos else
+                                  f"{sum(1 for p in DERIVATIVOS_FX if not p.get('saida'))} posições abertas")})
+
     # 6. Tesouros contra o PU oficial (Tesouro Transparente)
     oficiais = td_precos_oficiais()
     difs, sem_oficial = [], 0
@@ -1805,6 +1830,138 @@ def api_conciliar_tesouro():
     """Troca os PUs provisórios dos Tesouros pelos oficiais e corrige a última cota."""
     try:
         return conciliar_tesouro()
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+
+# ─────────────────────────────────────────────
+# DERIVATIVOS DE CÂMBIO MARCADOS A MERCADO (desde dez/2026)
+#   Entram na cota todo dia, como um ativo: P&L do dia em R$ =
+#     ± unidades × (câmbio hoje − câmbio do dia anterior) × conversão para R$
+#     + carrego (juro da moeda comprada − juro da moeda vendida, por dia útil)
+#   unidades = nocional em moeda estrangeira, fixo desde a entrada
+#             (% do PL na data de entrada ÷ preço de entrada).
+#   Não ocupam peso na carteira: o retorno deles é somado ao dos ativos.
+#   Encerramento: preencher "saida" e "preco_saida" (não lançar P&L à mão: ele já está na cota).
+#   Steepener, SONIA e opções continuam fora daqui (P&L lançado no encerramento).
+#   juro_base / juro_cotacao: "CDI" (BCB série 12), "IRX" (T-bill 3m, Yahoo ^IRX) ou taxa fixa a.a.
+# ─────────────────────────────────────────────
+DERIVATIVOS_FX = [
+    {"nome": "USD/BRL Long (1ª parte)", "par": "USDBRL", "conv": None, "sinal": +1,
+     "unidades": 185_030.67, "entrada": date(2026, 9, 16), "preco_entrada": 5.1524,
+     "juro_base": "IRX", "juro_cotacao": "CDI", "saida": None, "preco_saida": None,
+     "obs": "8% do PL; preço de entrada = fechamento de 16/09 (a boleta não foi registrada)"},
+    {"nome": "USD/BRL Long (aumento)", "par": "USDBRL", "conv": None, "sinal": +1,
+     "unidades": 259_815.08, "entrada": date(2026, 10, 26), "preco_entrada": 5.41,
+     "juro_base": "IRX", "juro_cotacao": "CDI", "saida": None, "preco_saida": None,
+     "obs": "+12% do PL em 26/10 a 5,4100"},
+    {"nome": "EUR/BRL vendido", "par": "EURBRL", "conv": None, "sinal": -1,
+     "unidades": 83_481.77, "entrada": date(2026, 4, 24), "preco_entrada": 5.824112,
+     "juro_base": 0.020, "juro_cotacao": "CDI", "saida": None, "preco_saida": None,
+     "obs": "4% do PL que restou após a realização parcial de 06/10 (já lançada); juro do euro 2% a.a. (premissa)"},
+    {"nome": "MXN/CAD comprado", "par": "MXNCAD", "conv": "CADBRL", "sinal": +1,
+     "unidades": 1_271_210.47, "entrada": date(2026, 4, 27), "preco_entrada": 0.078671,
+     "juro_base": 0.070, "juro_cotacao": 0.0225, "saida": None, "preco_saida": None,
+     "obs": "3% do PL; juros do peso 7% e do dólar canadense 2,25% a.a. (premissas)"},
+]
+_cdi_diario_cache: dict = {"quando": None, "serie": {}}
+
+
+def _taxa_dia(aa: float) -> float:
+    return (1 + aa) ** (1 / 252) - 1
+
+
+def cdi_diario(d: date) -> float:
+    """CDI do dia (decimal, ao dia). Se o dia ainda não saiu no BCB, usa o último disponível."""
+    c = _cdi_diario_cache
+    if c["quando"] is None or datetime.utcnow() - c["quando"] > timedelta(hours=6) or d not in c["serie"]:
+        try:
+            dados = _bcb_serie(12, date(d.year - 1, 1, 1), max(d, date.today()))
+            c["serie"] = {datetime.strptime(x["data"], "%d/%m/%Y").date(): float(x["valor"]) / 100 for x in dados}
+            c["quando"] = datetime.utcnow()
+        except Exception as e:
+            logger.warning(f"CDI diário indisponível: {e}")
+    serie = c["serie"]
+    if d in serie:
+        return serie[d]
+    anteriores = [k for k in serie if k <= d]
+    return serie[max(anteriores)] if anteriores else _taxa_dia(0.15)
+
+
+def _preco_ate(cur, ativo: str, d: date) -> Optional[float]:
+    cur.execute("SELECT preco FROM precos_ativos WHERE ativo=%s AND data <= %s ORDER BY data DESC LIMIT 1",
+                (ativo, d))
+    r = cur.fetchone()
+    return float(r["preco"]) if r else None
+
+
+def _juro_dia(cur, fonte, d: date) -> float:
+    if fonte == "CDI":
+        return cdi_diario(d)
+    if fonte == "IRX":
+        irx = _preco_ate(cur, "IRX", d)
+        return _taxa_dia((irx if irx else 4.3) / 100)
+    return _taxa_dia(float(fonte))
+
+
+def retorno_cambio(cur, data: date, data_ant: Optional[date], cota_ant: float, posicoes: list = None):
+    """Retorno do dia trazido pelos derivativos de câmbio (decimal sobre o PL) e o detalhe por posição."""
+    if not data_ant or cota_ant <= 0:
+        return 0.0, {}
+    pl_ant = cota_ant * 10_000_000
+    total, detalhe = 0.0, {}
+    for p in (DERIVATIVOS_FX if posicoes is None else posicoes):
+        saida = p.get("saida")
+        if p["entrada"] > data or (saida and saida <= data_ant):
+            continue
+        fechou = bool(saida and saida <= data)
+        s_h = p["preco_saida"] if fechou else _preco_ate(cur, p["par"], data)
+        s_a = p["preco_entrada"] if p["entrada"] > data_ant else _preco_ate(cur, p["par"], data_ant)
+        conv = _preco_ate(cur, p["conv"], data) if p["conv"] else 1.0
+        if s_h is None or s_a is None or conv is None:
+            logger.warning(f"{p['nome']}: sem preço de {p['par']} para {data}")
+            continue
+        pnl = p["sinal"] * p["unidades"] * (s_h - s_a) * conv
+        if p["entrada"] <= data_ant and dia_util(data):   # carrego por dia útil com a posição aberta
+            pnl += p["sinal"] * p["unidades"] * s_a * conv * (
+                _juro_dia(cur, p["juro_base"], data) - _juro_dia(cur, p["juro_cotacao"], data))
+        detalhe[p["nome"]] = pnl
+        total += pnl
+    return total / pl_ant, detalhe
+
+
+@app.get("/api/derivativos-cambio")
+def api_derivativos_cambio():
+    """Resultado acumulado de cada derivativo de câmbio desde a entrada (já incluído na cota)."""
+    try:
+        conn = get_conn()
+        cur = conn.cursor()
+        cur.execute("SELECT data, cota FROM cotas_diarias ORDER BY data")
+        cotas = [(r["data"], float(r["cota"])) for r in cur.fetchall()]
+        if not cotas:
+            return {"posicoes": []}
+        pl_hoje = cotas[-1][1] * 10_000_000
+        saida = []
+        for p in DERIVATIVOS_FX:
+            acum = 0.0
+            for i in range(1, len(cotas)):
+                d, d_ant = cotas[i][0], cotas[i - 1][0]
+                if d < p["entrada"] or (p.get("saida") and p["saida"] <= d_ant):
+                    continue
+                _, det = retorno_cambio(cur, d, d_ant, cotas[i - 1][1], [p])
+                acum += det.get(p["nome"], 0.0)
+            saida.append({
+                "nome": p["nome"], "par": p["par"], "lado": "comprado" if p["sinal"] > 0 else "vendido",
+                "entrada": str(p["entrada"]), "preco_entrada": p["preco_entrada"],
+                "preco_atual": p["preco_saida"] if p.get("saida") else _preco_ate(cur, p["par"], cotas[-1][0]),
+                "encerrado": bool(p.get("saida")), "resultado_brl": round(acum, 2),
+                "resultado_pct_pl": round(acum / pl_hoje, 6), "obs": p.get("obs"),
+            })
+        cur.close()
+        conn.close()
+        return {"data": str(cotas[-1][0]), "posicoes": saida,
+                "total_brl": round(sum(x["resultado_brl"] for x in saida), 2),
+                "total_pct_pl": round(sum(x["resultado_pct_pl"] for x in saida), 6)}
     except Exception as e:
         raise HTTPException(500, str(e))
 

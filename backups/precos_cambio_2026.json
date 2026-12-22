@@ -1,0 +1,3313 @@
+{
+"descricao": "Fechamentos do Yahoo (EURBRL=X, MXNCAD=X, CADBRL=X, ^IRX) de abr\u2013dez/2026, alinhados ao padr\u00e3o de data do USDBRL do banco, para os derivativos de c\u00e2mbio marcados a mercado.",
+"precos": {
+"EURBRL": [
+{
+"data": "2026-04-01",
+"preco": 5.945303,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-02",
+"preco": 5.931198,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-06",
+"preco": 6.013229,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-07",
+"preco": 5.941771,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-08",
+"preco": 5.952381,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-09",
+"preco": 5.837712,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-13",
+"preco": 5.875441,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-14",
+"preco": 5.889282,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-15",
+"preco": 5.875441,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-16",
+"preco": 5.871991,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-20",
+"preco": 5.875441,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-21",
+"preco": 5.830904,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-22",
+"preco": 5.871991,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-23",
+"preco": 5.824112,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-27",
+"preco": 5.847953,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-28",
+"preco": 5.858231,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-29",
+"preco": 5.824112,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-30",
+"preco": 5.807201,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-04",
+"preco": 5.767013,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-05",
+"preco": 5.793743,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-06",
+"preco": 5.793743,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-07",
+"preco": 5.777008,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-11",
+"preco": 5.760369,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-12",
+"preco": 5.882353,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-13",
+"preco": 5.830904,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-14",
+"preco": 5.871991,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-18",
+"preco": 5.865103,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-19",
+"preco": 5.820722,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-20",
+"preco": 5.824112,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-21",
+"preco": 5.844535,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-25",
+"preco": 5.865103,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-26",
+"preco": 5.889282,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-27",
+"preco": 5.882353,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-28",
+"preco": 5.865103,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-01",
+"preco": 5.830904,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-02",
+"preco": 5.889282,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-03",
+"preco": 5.871991,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-04",
+"preco": 5.963029,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-08",
+"preco": 5.980861,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-09",
+"preco": 5.98444,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-10",
+"preco": 5.913661,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-11",
+"preco": 5.868545,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-15",
+"preco": 5.91716,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-16",
+"preco": 5.889282,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-17",
+"preco": 5.931198,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-18",
+"preco": 5.896226,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-22",
+"preco": 5.910165,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-23",
+"preco": 5.906675,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-24",
+"preco": 5.896226,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-25",
+"preco": 5.882353,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-29",
+"preco": 5.899705,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-30",
+"preco": 5.934718,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-01",
+"preco": 5.959476,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-02",
+"preco": 5.924171,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-06",
+"preco": 5.889282,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-07",
+"preco": 5.892752,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-08",
+"preco": 5.865103,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-09",
+"preco": 5.820722,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-13",
+"preco": 5.807201,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-14",
+"preco": 5.834306,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-15",
+"preco": 5.847953,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-16",
+"preco": 5.854801,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-20",
+"preco": 5.797101,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-21",
+"preco": 5.777008,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-22",
+"preco": 5.793743,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-23",
+"preco": 5.78369,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-27",
+"preco": 5.844535,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-28",
+"preco": 5.875441,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-29",
+"preco": 5.847953,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-30",
+"preco": 5.851375,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-03",
+"preco": 5.927682,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-04",
+"preco": 5.931198,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-05",
+"preco": 5.896226,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-06",
+"preco": 5.868545,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-10",
+"preco": 5.966587,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-11",
+"preco": 5.98444,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-12",
+"preco": 5.991612,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-13",
+"preco": 6.038647,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-17",
+"preco": 6.031363,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-18",
+"preco": 6.038647,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-19",
+"preco": 6.064281,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-20",
+"preco": 5.995204,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-24",
+"preco": 6.002401,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-25",
+"preco": 5.995204,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-26",
+"preco": 6.009615,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-27",
+"preco": 6.009615,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-31",
+"preco": 5.966587,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-01",
+"preco": 5.896226,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-02",
+"preco": 5.927682,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-03",
+"preco": 5.94884,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-07",
+"preco": 5.906675,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-08",
+"preco": 5.931198,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-09",
+"preco": 5.920663,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-10",
+"preco": 5.924171,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-14",
+"preco": 5.927682,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-15",
+"preco": 5.903188,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-16",
+"preco": 5.875441,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-17",
+"preco": 5.896226,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-21",
+"preco": 5.834306,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-22",
+"preco": 5.871991,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-23",
+"preco": 5.903,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-24",
+"preco": 5.896226,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-28",
+"preco": 5.896226,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-29",
+"preco": 5.8683,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-30",
+"preco": 5.8753,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-01",
+"preco": 5.871991,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-05",
+"preco": 5.6032,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-06",
+"preco": 5.621135,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-07",
+"preco": 5.6221,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-08",
+"preco": 5.586592,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-12",
+"preco": 5.627462,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-13",
+"preco": 5.640158,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-14",
+"preco": 5.711022,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-15",
+"preco": 5.681818,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-19",
+"preco": 5.636979,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-20",
+"preco": 5.640158,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-21",
+"preco": 5.665722,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-22",
+"preco": 5.536,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-26",
+"preco": 5.9988,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-27",
+"preco": 5.9513,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-28",
+"preco": 5.9613,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-29",
+"preco": 6.0193,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-30",
+"preco": 6.0655,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-02",
+"preco": 6.079027,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-03",
+"preco": 6.142506,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-04",
+"preco": 6.127451,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-05",
+"preco": 6.17284,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-06",
+"preco": 6.131208,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-09",
+"preco": 6.176652,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-10",
+"preco": 6.23053,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-11",
+"preco": 6.188119,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-12",
+"preco": 6.22665,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-13",
+"preco": 6.238303,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-16",
+"preco": 6.35324,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-17",
+"preco": 6.345178,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-18",
+"preco": 6.447453,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-19",
+"preco": 6.501951,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-20",
+"preco": 6.523157,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-23",
+"preco": 6.459948,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-24",
+"preco": 6.464124,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-25",
+"preco": 6.381621,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-26",
+"preco": 6.19195,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-27",
+"preco": 6.079027,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-30",
+"preco": 6.053269,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-01",
+"preco": 6.064281,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-02",
+"preco": 6.053269,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-03",
+"preco": 6.112469,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-04",
+"preco": 6.169031,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-07",
+"preco": 6.18047,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-08",
+"preco": 6.199628,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-09",
+"preco": 6.176652,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-10",
+"preco": 6.207325,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-11",
+"preco": 6.19195,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-14",
+"preco": 6.19195,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-15",
+"preco": 6.21504,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-16",
+"preco": 6.142506,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-17",
+"preco": 6.071645,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-18",
+"preco": 6.053269,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-21",
+"preco": 6.0652,
+"fonte": "yahoo"
+}
+],
+"MXNCAD": [
+{
+"data": "2026-04-01",
+"preco": 0.077938,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-02",
+"preco": 0.077955,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-06",
+"preco": 0.079,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-07",
+"preco": 0.07936,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-08",
+"preco": 0.079539,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-09",
+"preco": 0.079561,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-13",
+"preco": 0.079758,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-14",
+"preco": 0.079612,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-15",
+"preco": 0.079402,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-16",
+"preco": 0.078874,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-20",
+"preco": 0.078836,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-21",
+"preco": 0.078803,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-22",
+"preco": 0.07864,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-23",
+"preco": 0.078515,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-27",
+"preco": 0.078671,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-28",
+"preco": 0.077989,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-29",
+"preco": 0.077757,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-30",
+"preco": 0.077859,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-04",
+"preco": 0.078445,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-05",
+"preco": 0.079016,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-06",
+"preco": 0.078985,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-07",
+"preco": 0.079457,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-11",
+"preco": 0.079481,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-12",
+"preco": 0.07981,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-13",
+"preco": 0.079626,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-14",
+"preco": 0.079276,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-18",
+"preco": 0.078979,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-19",
+"preco": 0.079311,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-20",
+"preco": 0.07962,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-21",
+"preco": 0.079946,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-25",
+"preco": 0.079811,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-26",
+"preco": 0.079618,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-27",
+"preco": 0.079612,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-28",
+"preco": 0.079472,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-01",
+"preco": 0.080014,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-02",
+"preco": 0.08017,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-03",
+"preco": 0.080467,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-04",
+"preco": 0.079808,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-08",
+"preco": 0.079922,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-09",
+"preco": 0.080042,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-10",
+"preco": 0.080995,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-11",
+"preco": 0.081318,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-15",
+"preco": 0.081289,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-16",
+"preco": 0.081494,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-17",
+"preco": 0.081447,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-18",
+"preco": 0.081679,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-22",
+"preco": 0.080921,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-23",
+"preco": 0.080751,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-24",
+"preco": 0.081065,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-25",
+"preco": 0.081037,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-29",
+"preco": 0.081187,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-30",
+"preco": 0.08097,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-01",
+"preco": 0.081181,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-02",
+"preco": 0.081246,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-06",
+"preco": 0.081035,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-07",
+"preco": 0.080623,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-08",
+"preco": 0.080762,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-09",
+"preco": 0.080897,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-13",
+"preco": 0.080643,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-14",
+"preco": 0.080678,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-15",
+"preco": 0.08057,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-16",
+"preco": 0.079893,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-20",
+"preco": 0.081022,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-21",
+"preco": 0.080923,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-22",
+"preco": 0.080405,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-23",
+"preco": 0.080749,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-27",
+"preco": 0.080881,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-28",
+"preco": 0.080453,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-29",
+"preco": 0.080763,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-30",
+"preco": 0.080961,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-03",
+"preco": 0.081489,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-04",
+"preco": 0.081282,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-05",
+"preco": 0.081435,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-06",
+"preco": 0.081381,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-10",
+"preco": 0.081518,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-11",
+"preco": 0.081698,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-12",
+"preco": 0.081759,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-13",
+"preco": 0.081477,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-17",
+"preco": 0.08145,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-18",
+"preco": 0.081449,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-19",
+"preco": 0.08131,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-20",
+"preco": 0.081516,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-24",
+"preco": 0.081635,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-25",
+"preco": 0.081872,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-26",
+"preco": 0.08164,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-27",
+"preco": 0.081587,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-31",
+"preco": 0.081757,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-01",
+"preco": 0.081488,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-02",
+"preco": 0.081525,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-03",
+"preco": 0.081901,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-07",
+"preco": 0.081463,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-08",
+"preco": 0.081713,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-09",
+"preco": 0.081442,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-10",
+"preco": 0.081547,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-14",
+"preco": 0.081183,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-15",
+"preco": 0.081118,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-16",
+"preco": 0.081489,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-17",
+"preco": 0.081206,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-21",
+"preco": 0.081235,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-22",
+"preco": 0.080384,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-23",
+"preco": 0.079733,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-24",
+"preco": 0.07974,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-28",
+"preco": 0.078631,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-29",
+"preco": 0.078723,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-30",
+"preco": 0.077632,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-01",
+"preco": 0.078463,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-05",
+"preco": 0.079069,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-06",
+"preco": 0.079303,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-07",
+"preco": 0.07819,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-08",
+"preco": 0.077404,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-12",
+"preco": 0.077359,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-13",
+"preco": 0.076956,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-14",
+"preco": 0.07694,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-15",
+"preco": 0.07653,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-19",
+"preco": 0.076321,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-20",
+"preco": 0.07506,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-21",
+"preco": 0.074774,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-22",
+"preco": 0.074835,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-26",
+"preco": 0.075521,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-27",
+"preco": 0.07516,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-28",
+"preco": 0.075052,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-29",
+"preco": 0.074075,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-30",
+"preco": 0.074311,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-02",
+"preco": 0.07527,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-03",
+"preco": 0.074405,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-04",
+"preco": 0.075061,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-05",
+"preco": 0.074615,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-06",
+"preco": 0.075723,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-09",
+"preco": 0.076157,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-10",
+"preco": 0.076152,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-11",
+"preco": 0.076507,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-12",
+"preco": 0.07669,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-13",
+"preco": 0.077003,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-16",
+"preco": 0.077184,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-17",
+"preco": 0.077631,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-18",
+"preco": 0.075993,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-19",
+"preco": 0.075108,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-20",
+"preco": 0.07513,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-23",
+"preco": 0.074892,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-24",
+"preco": 0.073365,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-25",
+"preco": 0.072508,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-26",
+"preco": 0.072277,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-27",
+"preco": 0.072544,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-30",
+"preco": 0.072542,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-01",
+"preco": 0.072502,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-02",
+"preco": 0.072738,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-03",
+"preco": 0.072412,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-04",
+"preco": 0.072019,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-07",
+"preco": 0.071835,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-08",
+"preco": 0.071672,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-09",
+"preco": 0.072269,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-10",
+"preco": 0.071932,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-11",
+"preco": 0.072454,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-14",
+"preco": 0.072762,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-15",
+"preco": 0.072408,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-16",
+"preco": 0.072429,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-17",
+"preco": 0.072438,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-18",
+"preco": 0.071684,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-21",
+"preco": 0.07137,
+"fonte": "yahoo"
+}
+],
+"CADBRL": [
+{
+"data": "2026-04-01",
+"preco": 3.700895,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-02",
+"preco": 3.694702,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-06",
+"preco": 3.717745,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-07",
+"preco": 3.680106,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-08",
+"preco": 3.683598,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-09",
+"preco": 3.604416,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-13",
+"preco": 3.617626,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-14",
+"preco": 3.632623,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-15",
+"preco": 3.640264,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-16",
+"preco": 3.649012,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-20",
+"preco": 3.663016,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-21",
+"preco": 3.643176,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-22",
+"preco": 3.668756,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-23",
+"preco": 3.637376,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-27",
+"preco": 3.64854,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-28",
+"preco": 3.666286,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-29",
+"preco": 3.656524,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-30",
+"preco": 3.644374,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-04",
+"preco": 3.618552,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-05",
+"preco": 3.617099,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-06",
+"preco": 3.615327,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-07",
+"preco": 3.587368,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-11",
+"preco": 3.583388,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-12",
+"preco": 3.663751,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-13",
+"preco": 3.642767,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-14",
+"preco": 3.674151,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-18",
+"preco": 3.675487,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-19",
+"preco": 3.64255,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-20",
+"preco": 3.638478,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-21",
+"preco": 3.637274,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-25",
+"preco": 3.649767,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-26",
+"preco": 3.662101,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-27",
+"preco": 3.6631,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-28",
+"preco": 3.649449,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-01",
+"preco": 3.624077,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-02",
+"preco": 3.652086,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-03",
+"preco": 3.636245,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-04",
+"preco": 3.711225,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-08",
+"preco": 3.715213,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-09",
+"preco": 3.720788,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-10",
+"preco": 3.656581,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-11",
+"preco": 3.621742,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-15",
+"preco": 3.642013,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-16",
+"preco": 3.629086,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-17",
+"preco": 3.660397,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-18",
+"preco": 3.629072,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-22",
+"preco": 3.654748,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-23",
+"preco": 3.654883,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-24",
+"preco": 3.654433,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-25",
+"preco": 3.640813,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-29",
+"preco": 3.638682,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-30",
+"preco": 3.668297,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-01",
+"preco": 3.676782,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-02",
+"preco": 3.647012,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-06",
+"preco": 3.636459,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-07",
+"preco": 3.641817,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-08",
+"preco": 3.620367,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-09",
+"preco": 3.60356,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-13",
+"preco": 3.616504,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-14",
+"preco": 3.624017,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-15",
+"preco": 3.639503,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-16",
+"preco": 3.654534,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-20",
+"preco": 3.604232,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-21",
+"preco": 3.593873,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-22",
+"preco": 3.615666,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-23",
+"preco": 3.603253,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-27",
+"preco": 3.63955,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-28",
+"preco": 3.650669,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-29",
+"preco": 3.621831,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-30",
+"preco": 3.616659,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-03",
+"preco": 3.654484,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-04",
+"preco": 3.663608,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-05",
+"preco": 3.651366,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-06",
+"preco": 3.640006,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-10",
+"preco": 3.71255,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-11",
+"preco": 3.724585,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-12",
+"preco": 3.730268,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-13",
+"preco": 3.761284,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-17",
+"preco": 3.748948,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-18",
+"preco": 3.746024,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-19",
+"preco": 3.765465,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-20",
+"preco": 3.721418,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-24",
+"preco": 3.715794,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-25",
+"preco": 3.707827,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-26",
+"preco": 3.722991,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-27",
+"preco": 3.731093,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-31",
+"preco": 3.704287,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-01",
+"preco": 3.676433,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-02",
+"preco": 3.69668,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-03",
+"preco": 3.702509,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-07",
+"preco": 3.686833,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-08",
+"preco": 3.693701,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-09",
+"preco": 3.685901,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-10",
+"preco": 3.685102,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-14",
+"preco": 3.689938,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-15",
+"preco": 3.679982,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-16",
+"preco": 3.659343,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-17",
+"preco": 3.67046,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-21",
+"preco": 3.623556,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-22",
+"preco": 3.658196,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-23",
+"preco": 3.666861,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-24",
+"preco": 3.661445,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-28",
+"preco": 3.663675,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-29",
+"preco": 3.635344,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-30",
+"preco": 3.66956,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-01",
+"preco": 3.660602,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-05",
+"preco": 3.50459,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-06",
+"preco": 3.520371,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-07",
+"preco": 3.526526,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-08",
+"preco": 3.496844,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-12",
+"preco": 3.534383,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-13",
+"preco": 3.545162,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-14",
+"preco": 3.589084,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-15",
+"preco": 3.584755,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-19",
+"preco": 3.569967,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-20",
+"preco": 3.575695,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-21",
+"preco": 3.606053,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-22",
+"preco": 3.557767,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-26",
+"preco": 3.83185,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-27",
+"preco": 3.804324,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-28",
+"preco": 3.819136,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-29",
+"preco": 3.845454,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-30",
+"preco": 3.908944,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-02",
+"preco": 3.884884,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-03",
+"preco": 3.913546,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-04",
+"preco": 3.903469,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-05",
+"preco": 3.923049,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-06",
+"preco": 3.895056,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-09",
+"preco": 3.898183,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-10",
+"preco": 3.932435,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-11",
+"preco": 3.914363,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-12",
+"preco": 3.951196,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-13",
+"preco": 3.966254,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-16",
+"preco": 4.040139,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-17",
+"preco": 4.035525,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-18",
+"preco": 4.100833,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-19",
+"preco": 4.134339,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-20",
+"preco": 4.144055,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-23",
+"preco": 4.12281,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-24",
+"preco": 4.131249,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-25",
+"preco": 4.092317,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-26",
+"preco": 3.961935,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-27",
+"preco": 3.900813,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-30",
+"preco": 3.895007,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-01",
+"preco": 3.913096,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-02",
+"preco": 3.922937,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-03",
+"preco": 3.960803,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-04",
+"preco": 4.004045,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-07",
+"preco": 3.989356,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-08",
+"preco": 4.004695,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-09",
+"preco": 3.968959,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-10",
+"preco": 4.003563,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-11",
+"preco": 3.993003,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-14",
+"preco": 3.995838,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-15",
+"preco": 4.004536,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-16",
+"preco": 3.975591,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-17",
+"preco": 3.918935,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-18",
+"preco": 3.931205,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-21",
+"preco": 3.9491,
+"fonte": "yahoo"
+}
+],
+"IRX": [
+{
+"data": "2026-04-01",
+"preco": 3.607,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-02",
+"preco": 3.623,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-06",
+"preco": 3.615,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-07",
+"preco": 3.6,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-08",
+"preco": 3.588,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-09",
+"preco": 3.593,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-10",
+"preco": 3.603,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-13",
+"preco": 3.612,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-14",
+"preco": 3.612,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-15",
+"preco": 3.61,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-16",
+"preco": 3.6,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-17",
+"preco": 3.598,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-20",
+"preco": 3.598,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-21",
+"preco": 3.595,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-22",
+"preco": 3.595,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-23",
+"preco": 3.593,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-24",
+"preco": 3.59,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-27",
+"preco": 3.59,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-28",
+"preco": 3.59,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-29",
+"preco": 3.585,
+"fonte": "yahoo"
+},
+{
+"data": "2026-04-30",
+"preco": 3.575,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-01",
+"preco": 3.59,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-04",
+"preco": 3.6,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-05",
+"preco": 3.6,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-06",
+"preco": 3.598,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-07",
+"preco": 3.595,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-08",
+"preco": 3.6,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-11",
+"preco": 3.603,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-12",
+"preco": 3.6,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-13",
+"preco": 3.588,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-14",
+"preco": 3.588,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-15",
+"preco": 3.568,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-18",
+"preco": 3.575,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-19",
+"preco": 3.557,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-20",
+"preco": 3.582,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-21",
+"preco": 3.585,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-22",
+"preco": 3.582,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-26",
+"preco": 3.585,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-27",
+"preco": 3.59,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-28",
+"preco": 3.588,
+"fonte": "yahoo"
+},
+{
+"data": "2026-05-29",
+"preco": 3.62,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-01",
+"preco": 3.618,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-02",
+"preco": 3.623,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-03",
+"preco": 3.62,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-04",
+"preco": 3.625,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-05",
+"preco": 3.628,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-08",
+"preco": 3.635,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-09",
+"preco": 3.635,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-10",
+"preco": 3.623,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-11",
+"preco": 3.618,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-12",
+"preco": 3.618,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-15",
+"preco": 3.63,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-16",
+"preco": 3.647,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-17",
+"preco": 3.658,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-18",
+"preco": 3.68,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-22",
+"preco": 3.69,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-23",
+"preco": 3.69,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-24",
+"preco": 3.68,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-25",
+"preco": 3.663,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-26",
+"preco": 3.68,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-29",
+"preco": 3.732,
+"fonte": "yahoo"
+},
+{
+"data": "2026-06-30",
+"preco": 3.7,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-01",
+"preco": 3.668,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-02",
+"preco": 3.69,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-06",
+"preco": 3.725,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-07",
+"preco": 3.723,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-08",
+"preco": 3.682,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-09",
+"preco": 3.695,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-10",
+"preco": 3.728,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-13",
+"preco": 3.7,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-14",
+"preco": 3.688,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-15",
+"preco": 3.697,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-16",
+"preco": 3.707,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-17",
+"preco": 3.705,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-20",
+"preco": 3.73,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-21",
+"preco": 3.745,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-22",
+"preco": 3.8,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-23",
+"preco": 3.805,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-24",
+"preco": 3.797,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-27",
+"preco": 3.76,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-28",
+"preco": 3.658,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-29",
+"preco": 3.675,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-30",
+"preco": 3.682,
+"fonte": "yahoo"
+},
+{
+"data": "2026-07-31",
+"preco": 3.7,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-03",
+"preco": 3.73,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-04",
+"preco": 3.725,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-05",
+"preco": 3.732,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-06",
+"preco": 3.71,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-07",
+"preco": 3.718,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-10",
+"preco": 3.73,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-11",
+"preco": 3.707,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-12",
+"preco": 3.705,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-13",
+"preco": 3.697,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-14",
+"preco": 3.703,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-17",
+"preco": 3.705,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-18",
+"preco": 3.7,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-19",
+"preco": 3.703,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-20",
+"preco": 3.71,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-21",
+"preco": 3.703,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-24",
+"preco": 3.705,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-25",
+"preco": 3.69,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-26",
+"preco": 3.678,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-27",
+"preco": 3.73,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-28",
+"preco": 3.732,
+"fonte": "yahoo"
+},
+{
+"data": "2026-08-31",
+"preco": 3.772,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-01",
+"preco": 3.772,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-02",
+"preco": 3.74,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-03",
+"preco": 3.757,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-04",
+"preco": 3.775,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-08",
+"preco": 3.805,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-09",
+"preco": 3.845,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-10",
+"preco": 3.913,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-11",
+"preco": 3.935,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-14",
+"preco": 3.96,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-15",
+"preco": 3.97,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-16",
+"preco": 3.965,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-17",
+"preco": 3.978,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-18",
+"preco": 3.982,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-21",
+"preco": 4.005,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-22",
+"preco": 4.028,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-23",
+"preco": 4.068,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-24",
+"preco": 4.07,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-25",
+"preco": 4.057,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-28",
+"preco": 4.065,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-29",
+"preco": 4.03,
+"fonte": "yahoo"
+},
+{
+"data": "2026-09-30",
+"preco": 3.982,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-01",
+"preco": 3.993,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-02",
+"preco": 4.018,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-05",
+"preco": 4.037,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-06",
+"preco": 4.037,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-07",
+"preco": 4.043,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-08",
+"preco": 4.057,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-09",
+"preco": 4.05,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-12",
+"preco": 4.057,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-13",
+"preco": 4.085,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-14",
+"preco": 4.088,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-15",
+"preco": 4.07,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-16",
+"preco": 4.075,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-19",
+"preco": 4.08,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-20",
+"preco": 4.063,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-21",
+"preco": 4.022,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-22",
+"preco": 4.032,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-23",
+"preco": 4.025,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-26",
+"preco": 4.04,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-27",
+"preco": 3.995,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-28",
+"preco": 3.998,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-29",
+"preco": 3.973,
+"fonte": "yahoo"
+},
+{
+"data": "2026-10-30",
+"preco": 3.982,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-02",
+"preco": 4.025,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-03",
+"preco": 4.025,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-04",
+"preco": 3.987,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-05",
+"preco": 4.0,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-06",
+"preco": 4.035,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-09",
+"preco": 4.115,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-10",
+"preco": 4.115,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-11",
+"preco": 4.128,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-12",
+"preco": 4.122,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-13",
+"preco": 4.125,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-16",
+"preco": 4.138,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-17",
+"preco": 4.145,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-18",
+"preco": 4.147,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-19",
+"preco": 4.122,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-20",
+"preco": 4.147,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-23",
+"preco": 4.168,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-24",
+"preco": 4.155,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-25",
+"preco": 4.153,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-27",
+"preco": 4.147,
+"fonte": "yahoo"
+},
+{
+"data": "2026-11-30",
+"preco": 4.207,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-01",
+"preco": 4.215,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-02",
+"preco": 4.213,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-03",
+"preco": 4.218,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-04",
+"preco": 4.232,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-07",
+"preco": 4.247,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-08",
+"preco": 4.243,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-09",
+"preco": 4.24,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-10",
+"preco": 4.245,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-11",
+"preco": 4.263,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-14",
+"preco": 4.272,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-15",
+"preco": 4.275,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-16",
+"preco": 4.28,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-17",
+"preco": 4.29,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-18",
+"preco": 4.303,
+"fonte": "yahoo"
+},
+{
+"data": "2026-12-21",
+"preco": 4.33,
+"fonte": "yahoo"
+}
+]
+}
+}

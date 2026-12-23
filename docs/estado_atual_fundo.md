@@ -50,20 +50,20 @@ Fotografia do fundo no momento em que Davi Ferrari passa a gestão para Bruno Cl
 
 ## Derivativos abertos
 
-Os de câmbio (EUR/BRL, MXN/CAD e USD/BRL) entram na cota todo dia desde dez/2026 (`DERIVATIVOS_FX`; o resultado acumulado até 18/11/2026 foi somado na cota de 18/11). Os demais: P&L só no encerramento.
+Os de câmbio (hoje só o USD/BRL; EUR/BRL e MXN/CAD foram encerrados em 22/12/2026) entram na cota todo dia desde dez/2026 (`DERIVATIVOS_FX`; o resultado acumulado até 18/11/2026 foi somado na cota de 18/11). Os demais: P&L só no encerramento.
 
 
 | Posição | Entrada | Estrutura | Plano |
 |---|---|---|---|
-| EUR/BRL vendido | 24/04/2026 | Nocional 4% (realização parcial em 06/10 a 5,5885, +0,19% do PL) | Espera real forte contra o euro |
-| MXN/CAD comprado | 27/04/2026 | Nocional 3% (tese do BRAM 2026) | Peso mexicano forte |
 | USD/BRL Long | 16/09/2026, ampliado em 26/10 a 5,4100 | Nocional 20% | Hedge pós-eleição (vitória de Lula) |
 | 5s10s IRS Steepener (USD) | 16/09/2026 | Recebe fixo 5Y USD 9,5M a 4,79% / paga fixo 10Y USD 5M a 4,94–4,97%; DV01 ≈ USD 4.250/bp; margem 12,6% | Spread 15 → 35 bps, stop em 5 bps, prazo de 6 meses |
 | IBOVL210/220 Bull Spread | 02/10/2026 | Compra 2.000 IBOVL210 a 3.830 / vende 2.000 IBOVL220 a 1.735; custo líquido R$ 41.900 (0,36% do PL); ganho máximo R$ 158.100 (1,35% do PL); break-even no IBOV 212.095 | **Vence em dez/26: lançar o P&L no vencimento** |
-| Long SONIA 3M U27 (SO3U27, ICE) | 10/11/2026 | Compra de 30 contratos a 95,190 (4,81%), £30M de nocional, £750/bp, horizonte de 9 meses | Alvo 4,60% (+£15.750 bruto ≈ +0,97% do PL); stop 5,00% / 95,000 (−£14.250 ≈ −0,98%) |
 
 ## Encerrados recentes
 
+- **Long SONIA 3M U27 (SO3U27, ICE):** de 10/11 a 22/12/2026. Comprou 30 contratos a 95,190 e saiu a 95,430 (ajuste da ICE em 22/12; o último negócio foi 95,410). Ganho de +24 bps × £750 = £18.000 × GBP/BRL 7,241 = **+R$ 130.338 (+1,08% do PL)**, lançado na cota de 22/12 (1,211566 → 1,224600). Backup em `backups/cotas_2026-12-22_antes_encerrar_sonia.json`. Preço da ICE: `https://www.ice.com/marketdata/api/productguide/charting/contract-data?productId=20484&hubId=23565` (lista dos contratos com o último preço) e `.../charting/data/historical?marketId=<id>&historicalSpan=1` (histórico diário).
+- **EUR/BRL vendido:** encerrado em 22/12/2026 a 6,0538 (fechamento do dia). Os 4% restantes renderam **+R$ 17.040 (+0,14% do PL)**, já na cota pela marcação diária; somando a realização parcial de 06/10 (+0,19%), a tese fez +0,33%.
+- **MXN/CAD comprado:** encerrado em 22/12/2026 a 0,07138 (fechamento do dia): **−R$ 25.120 (−0,21% do PL)**, já na cota pela marcação diária.
 - **DI Steepener jan28/jan31:** de 26/10 a 02/11/2026. Vendeu 123 DI1F28 a 14,875% e comprou 55 DI1F31 a 15,220%; saiu a 14,465% / 15,195%. Spread de 34,5 → 73,0 bps (+38,5 bps), P&L de **+R$ 103.373,90 (+0,90% do PL)**, lançado em outubro (02/11 é feriado).
 - **Bitcoin:** encerrado em 27/11/2026, quando o 1% foi para o BOVA11.
 - **Ações BR (BOVA11, UTLL11, RAIL3, CURY3, ITUB4, SMAL11, RENT3):** zeradas em 26/10/2026, depois da eleição.

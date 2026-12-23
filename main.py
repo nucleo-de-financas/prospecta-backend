@@ -1857,12 +1857,12 @@ DERIVATIVOS_FX = [
      "obs": "+12% do PL em 26/10 a 5,4100"},
     {"nome": "EUR/BRL vendido", "par": "EURBRL", "conv": None, "sinal": -1,
      "unidades": 83_481.77, "entrada": date(2026, 4, 24), "preco_entrada": 5.824112,
-     "juro_base": 0.020, "juro_cotacao": "CDI", "saida": date(2026, 12, 23), "preco_saida": None,
-     "obs": "4% do PL que restou após a realização parcial de 06/10 (já lançada); juro do euro 2% a.a. (premissa). Encerrada em 23/12/2026 ao fechamento do dia"},
+     "juro_base": 0.020, "juro_cotacao": "CDI", "saida": date(2026, 12, 22), "preco_saida": None,
+     "obs": "4% do PL que restou após a realização parcial de 06/10 (já lançada); juro do euro 2% a.a. (premissa). Encerrada em 22/12/2026 ao fechamento do dia"},
     {"nome": "MXN/CAD comprado", "par": "MXNCAD", "conv": "CADBRL", "sinal": +1,
      "unidades": 1_271_210.47, "entrada": date(2026, 4, 27), "preco_entrada": 0.078671,
-     "juro_base": 0.070, "juro_cotacao": 0.0225, "saida": date(2026, 12, 23), "preco_saida": None,
-     "obs": "3% do PL; juros do peso 7% e do dólar canadense 2,25% a.a. (premissas). Encerrada em 23/12/2026 ao fechamento do dia"},
+     "juro_base": 0.070, "juro_cotacao": 0.0225, "saida": date(2026, 12, 22), "preco_saida": None,
+     "obs": "3% do PL; juros do peso 7% e do dólar canadense 2,25% a.a. (premissas). Encerrada em 22/12/2026 ao fechamento do dia"},
 ]
 _cdi_diario_cache: dict = {"quando": None, "serie": {}}
 

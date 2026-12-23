@@ -1992,6 +1992,9 @@ def api_batimento(data_str: Optional[str] = None):
     return result
 
 
+COTA_INICIAL_FUNDO = 1.0   # cota de lançamento do fundo (abr/2025)
+
+
 @app.get("/api/metricas")
 def get_metricas():
     try:
@@ -2003,7 +2006,8 @@ def get_metricas():
             return {}
         cota_ini = float(rows[0]["cota"])
         cota_atu = float(rows[-1]["cota"])
-        ret_total = cota_atu / cota_ini - 1 if cota_ini > 0 else 0
+        # Desde o início do fundo (cota 1,00 em abr/2025): a 1ª cota do banco (30/04/2025) já inclui abril
+        ret_total = cota_atu / COTA_INICIAL_FUNDO - 1
         rets = [float(r["retorno_dia"]) for r in rows if r["retorno_dia"]]
         vol = (sum((r - sum(rets)/len(rets))**2 for r in rets) / max(len(rets)-1,1))**0.5 * (252**0.5) if rets else 0
         # Drawdown
@@ -2042,8 +2046,8 @@ def get_metricas():
                 continue
             cota_fim = cotas[-1]
             if i == 0:
-                # Primeiro mes: usa a primeira cota do mes como base
-                cota_ini = cotas[0]
+                # Primeiro mes: base = cota inicial do fundo (1,00)
+                cota_ini = COTA_INICIAL_FUNDO
             else:
                 # Meses seguintes: usa ultima cota do mes anterior
                 mes_ant = meses_ord[i-1]
